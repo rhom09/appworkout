@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout App - Design System Stitch</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #111111;
+            --bg-elevated: #1A1A1A;
+            --primary: #F5A623;
+            --text-header: #FFFFFF;
+            --text-body: #A0A0A0;
+            --text-muted: #666666;
+            --border: #2A2A2A;
+            --danger: #FF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-header);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            margin-bottom: 20px;
+            font-size: 30px;
+            color: var(--bg-primary);
+            font-weight: 800;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-body);
+            font-size: 18px;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 24px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .color-swatch {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .color-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 56px;
+            padding: 0 32px;
+            border-radius: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            border: none;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .mockup-screen {
+            background-color: var(--bg-primary);
+            border: 8px solid var(--border);
+            border-radius: 32px;
+            width: 320px;
+            height: 640px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .screen-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .screen-content {
+            padding: 20px;
+        }
+
+        .workout-card-mock {
+            height: 160px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=400&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+            border-radius: 12px;
+            position: relative;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .workout-card-mock::after {
+            content: 'TREINO A';
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 32px;
+        }
+
+        .chart-container {
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .footer-info {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .benefit-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: rgba(245, 166, 35, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-badge">W</div>
+            <h1>Workout App</h1>
+            <p class="subtitle">Design System Stitch & Analytics Dashboard</p>
+        </header>
+
+        <section id="design-system">
+            <h2>Design System Stitch</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="benefit-tag">CORES</div>
+                    <div class="color-swatch">
+                        <div class="color-box" style="background-color: #111111;"></div>
+                        <div>
+                            <strong>Background Primary</strong>
+                            <p style="font-size: 12px; color: var(--text-muted);">#111111</p>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-box" style="background-color: #F5A623;"></div>
+                        <div>
+                            <strong>Primary (Amarelo)</strong>
+                            <p style="font-size: 12px; color: var(--text-muted);">#F5A623</p>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-box" style="background-color: #1A1A1A;"></div>
+                        <div>
+                            <strong>Background Elevated</strong>
+                            <p style="font-size: 12px; color: var(--text-muted);">#1A1A1A</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="benefit-tag">TIPOGRAFIA</div>
+                    <p style="font-size: 28px; font-weight: 800; margin-bottom: 8px;">Inter ExtraBold</p>
+                    <p style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Inter SemiBold</p>
+                    <p style="font-size: 14px; font-weight: 400; color: var(--text-body);">Inter Regular - Corpo do texto otimizado para leitura em telas escuras.</p>
+                </div>
+
+                <div class="card">
+                    <div class="benefit-tag">COMPONENTES</div>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <button class="btn btn-primary">Botão Primário</button>
+                        <button class="btn btn-secondary">Botão Outline</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics">
+            <h2>Analytics & Performance</h2>
+            <div class="analytics-grid">
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 20px; font-size: 16px; color: var(--text-body);">ACWR (Acute:Chronic Workload Ratio)</h3>
+                    <canvas id="acwrChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 20px; font-size: 16px; color: var(--text-body);">Volume Semanal por Grupo Muscular</h3>
+                    <canvas id="volumeChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="preview">
+            <h2>Interface Preview</h2>
+            <div class="grid">
+                <div class="mockup-screen">
+                    <div class="screen-header">
+                        <div style="width: 32px; height: 32px; border-radius: 16px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--bg-primary); font-size: 12px;">LB</div>
+                        <div style="font-weight: 800; font-size: 14px;">HOME</div>
+                        <div style="width: 24px; height: 24px; color: var(--danger);">⏻</div>
+                    </div>
+                    <div class="screen-content">
+                        <div style="display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto;">
+                            <div style="padding: 8px 16px; background: var(--primary); color: var(--bg-primary); border-radius: 20px; font-size: 10px; font-weight: 800;">SEG</div>
+                            <div style="padding: 8px 16px; background: var(--bg-elevated); color: var(--text-muted); border-radius: 20px; font-size: 10px; font-weight: 800;">TER</div>
+                            <div style="padding: 8px 16px; background: var(--bg-elevated); color: var(--text-muted); border-radius: 20px; font-size: 10px; font-weight: 800;">QUA</div>
+                        </div>
+                        <div class="workout-card-mock"></div>
+                        <div class="workout-card-mock" style="filter: grayscale(100%) brightness(0.7);"></div>
+                    </div>
+                </div>
+
+                <div class="card" style="justify-content: center; display: flex; flex-direction: column;">
+                    <h3 style="margin-bottom: 16px;">Benefícios da Nova Interface</h3>
+                    <ul style="list-style: none; gap: 12px; display: flex; flex-direction: column;">
+                        <li style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--primary);">✓</span> 
+                            <strong>Explorar os dados de forma mais intuitiva</strong>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--primary);">✓</span> 
+                            <strong>Compreender melhor as tendências</strong>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--primary);">✓</span> 
+                            <strong>Salvar ou compartilhar facilmente</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-info">
+            <p>Workout App © 2026 - Desenvolvido com Design System Stitch</p>
+        </footer>
+    </div>
+
+    <script>
+        // ACWR Chart
+        const acwrCtx = document.getElementById('acwrChart').getContext('2d');
+        new Chart(acwrCtx, {
+            type: 'line',
+            data: {
+                labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'],
+                datasets: [{
+                    label: 'Carga Aguda',
+                    data: [1.2, 1.5, 1.1, 1.4],
+                    borderColor: '#F5A623',
+                    backgroundColor: 'rgba(245, 166, 35, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Carga Crônica',
+                    data: [1.0, 1.1, 1.2, 1.2],
+                    borderColor: '#666666',
+                    borderDash: [5, 5],
+                    fill: false,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: '#A0A0A0' } }
+                },
+                scales: {
+                    y: { grid: { color: '#2A2A2A' }, ticks: { color: '#666666' } },
+                    x: { grid: { display: false }, ticks: { color: '#666666' } }
+                }
+            }
+        });
+
+        // Volume Chart
+        const volCtx = document.getElementById('volumeChart').getContext('2d');
+        new Chart(volCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Peito', 'Costas', 'Pernas', 'Ombros', 'Braços'],
+                datasets: [{
+                    label: 'Volume (kg)',
+                    data: [4500, 5200, 7800, 3200, 2800],
+                    backgroundColor: '#F5A623',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { grid: { color: '#2A2A2A' }, ticks: { color: '#666666' } },
+                    x: { grid: { display: false }, ticks: { color: '#666666' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

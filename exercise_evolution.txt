@@ -1,0 +1,194 @@
+   usuario   |           exercicio           |  grupo  |    data    | carga_media |     reps_media      
+-------------+-------------------------------+---------+------------+-------------+---------------------
+ João Silva  | Agachamento Livre             | Pernas  | 2026-02-05 |        60.6 | 11.0000000000000000
+ João Silva  | Agachamento Livre             | Pernas  | 2026-02-11 |        62.4 |  9.0000000000000000
+ João Silva  | Agachamento Livre             | Pernas  | 2026-02-17 |        64.2 |  9.0000000000000000
+ João Silva  | Agachamento Livre             | Pernas  | 2026-02-23 |          66 | 10.0000000000000000
+ João Silva  | Agachamento Livre             | Pernas  | 2026-02-27 |        67.2 |  8.0000000000000000
+ João Silva  | Barra Fixa (Pull-up)          | Costas  | 2026-02-04 |        20.1 | 10.0000000000000000
+ João Silva  | Barra Fixa (Pull-up)          | Costas  | 2026-02-10 |        20.7 |  8.0000000000000000
+ João Silva  | Barra Fixa (Pull-up)          | Costas  | 2026-02-16 |        21.3 | 11.0000000000000000
+ João Silva  | Barra Fixa (Pull-up)          | Costas  | 2026-02-20 |        21.7 | 11.0000000000000000
+ João Silva  | Barra Fixa (Pull-up)          | Costas  | 2026-02-26 |        22.3 |  8.0000000000000000
+ João Silva  | Barra Fixa (Pull-up)          | Costas  | 2026-03-04 |        22.9 |  9.0000000000000000
+ João Silva  | Cadeira Extensora             | Pernas  | 2026-02-05 |        20.2 |  8.0000000000000000
+ João Silva  | Cadeira Extensora             | Pernas  | 2026-02-11 |        20.8 | 11.0000000000000000
+ João Silva  | Cadeira Extensora             | Pernas  | 2026-02-17 |        21.4 |  8.0000000000000000
+ João Silva  | Cadeira Extensora             | Pernas  | 2026-02-23 |          22 | 11.0000000000000000
+ João Silva  | Cadeira Extensora             | Pernas  | 2026-02-27 |        22.4 | 10.0000000000000000
+ João Silva  | Crucifixo com Halteres        | Peito   | 2026-02-03 |          20 | 11.0000000000000000
+ João Silva  | Crucifixo com Halteres        | Peito   | 2026-02-09 |        20.6 |  9.0000000000000000
+ João Silva  | Crucifixo com Halteres        | Peito   | 2026-02-13 |          21 | 10.0000000000000000
+ João Silva  | Crucifixo com Halteres        | Peito   | 2026-02-19 |        21.6 |  9.0000000000000000
+ João Silva  | Crucifixo com Halteres        | Peito   | 2026-02-25 |        22.2 | 10.0000000000000000
+ João Silva  | Crucifixo com Halteres        | Peito   | 2026-03-03 |        22.8 |  9.0000000000000000
+ João Silva  | Desenvolvimento com Halteres  | Ombro   | 2026-02-06 |        20.3 |  8.0000000000000000
+ João Silva  | Desenvolvimento com Halteres  | Ombro   | 2026-02-12 |        20.9 | 11.0000000000000000
+ João Silva  | Desenvolvimento com Halteres  | Ombro   | 2026-02-18 |        21.5 | 10.0000000000000000
+ João Silva  | Desenvolvimento com Halteres  | Ombro   | 2026-02-24 |        22.1 |  8.0000000000000000
+ João Silva  | Desenvolvimento com Halteres  | Ombro   | 2026-03-02 |        22.7 | 11.0000000000000000
+ João Silva  | Elevação Lateral com Halteres | Ombro   | 2026-02-06 |        20.3 | 11.0000000000000000
+ João Silva  | Elevação Lateral com Halteres | Ombro   | 2026-02-12 |        20.9 |  9.0000000000000000
+ João Silva  | Elevação Lateral com Halteres | Ombro   | 2026-02-18 |        21.5 | 11.0000000000000000
+ João Silva  | Elevação Lateral com Halteres | Ombro   | 2026-02-24 |        22.1 |  8.0000000000000000
+ João Silva  | Elevação Lateral com Halteres | Ombro   | 2026-03-02 |        22.7 | 10.0000000000000000
+ João Silva  | Leg Press 45°                 | Pernas  | 2026-02-05 |        80.8 |  9.0000000000000000
+ João Silva  | Leg Press 45°                 | Pernas  | 2026-02-11 |        83.2 | 11.0000000000000000
+ João Silva  | Leg Press 45°                 | Pernas  | 2026-02-17 |        85.6 | 10.0000000000000000
+ João Silva  | Leg Press 45°                 | Pernas  | 2026-02-23 |          88 |  8.0000000000000000
+ João Silva  | Leg Press 45°                 | Pernas  | 2026-02-27 |        89.6 | 11.0000000000000000
+ João Silva  | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-03 |          20 | 11.0000000000000000
+ João Silva  | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-09 |        20.6 |  9.0000000000000000
+ João Silva  | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-13 |          21 | 10.0000000000000000
+ João Silva  | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-19 |        21.6 | 10.0000000000000000
+ João Silva  | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-25 |        22.2 |  9.0000000000000000
+ João Silva  | Mergulho em Paralelas (Dips)  | Tríceps | 2026-03-03 |        22.8 |  8.0000000000000000
+ João Silva  | Pulldown na Polia Alta        | Costas  | 2026-02-04 |        20.1 | 11.0000000000000000
+ João Silva  | Pulldown na Polia Alta        | Costas  | 2026-02-10 |        20.7 | 11.0000000000000000
+ João Silva  | Pulldown na Polia Alta        | Costas  | 2026-02-16 |        21.3 |  9.0000000000000000
+ João Silva  | Pulldown na Polia Alta        | Costas  | 2026-02-20 |        21.7 |  9.0000000000000000
+ João Silva  | Pulldown na Polia Alta        | Costas  | 2026-02-26 |        22.3 |  9.0000000000000000
+ João Silva  | Pulldown na Polia Alta        | Costas  | 2026-03-04 |        22.9 |  8.0000000000000000
+ João Silva  | Remada Curvada com Barra      | Costas  | 2026-02-04 |        20.1 |  8.0000000000000000
+ João Silva  | Remada Curvada com Barra      | Costas  | 2026-02-10 |        20.7 |  8.0000000000000000
+ João Silva  | Remada Curvada com Barra      | Costas  | 2026-02-16 |        21.3 | 11.0000000000000000
+ João Silva  | Remada Curvada com Barra      | Costas  | 2026-02-20 |        21.7 | 10.0000000000000000
+ João Silva  | Remada Curvada com Barra      | Costas  | 2026-02-26 |        22.3 | 10.0000000000000000
+ João Silva  | Remada Curvada com Barra      | Costas  | 2026-03-04 |        22.9 |  8.0000000000000000
+ João Silva  | Rosca Alternada com Halteres  | Bíceps  | 2026-02-04 |        20.1 |  9.0000000000000000
+ João Silva  | Rosca Alternada com Halteres  | Bíceps  | 2026-02-10 |        20.7 | 10.0000000000000000
+ João Silva  | Rosca Alternada com Halteres  | Bíceps  | 2026-02-16 |        21.3 |  8.0000000000000000
+ João Silva  | Rosca Alternada com Halteres  | Bíceps  | 2026-02-20 |        21.7 |  9.0000000000000000
+ João Silva  | Rosca Alternada com Halteres  | Bíceps  | 2026-02-26 |        22.3 |  8.0000000000000000
+ João Silva  | Rosca Alternada com Halteres  | Bíceps  | 2026-03-04 |        22.9 |  9.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-02-04 |        20.1 |  9.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-02-06 |        20.3 |  8.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-02-10 |        20.7 | 10.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-02-12 |        20.9 | 11.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-02-16 |        21.3 |  8.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-02-18 |        21.5 |  9.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-02-20 |        21.7 | 11.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-02-24 |        22.1 | 11.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-02-26 |        22.3 | 10.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-03-02 |        22.7 | 11.0000000000000000
+ João Silva  | Rosca Direta com Barra        | Bíceps  | 2026-03-04 |        22.9 | 11.0000000000000000
+ João Silva  | Supino Reto com Barra         | Peito   | 2026-02-03 |          20 | 11.0000000000000000
+ João Silva  | Supino Reto com Barra         | Peito   | 2026-02-09 |        20.6 |  9.0000000000000000
+ João Silva  | Supino Reto com Barra         | Peito   | 2026-02-13 |          21 |  8.0000000000000000
+ João Silva  | Supino Reto com Barra         | Peito   | 2026-02-19 |        21.6 |  9.0000000000000000
+ João Silva  | Supino Reto com Barra         | Peito   | 2026-02-25 |        22.2 |  8.0000000000000000
+ João Silva  | Supino Reto com Barra         | Peito   | 2026-03-03 |        22.8 |  9.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-03 |          20 | 10.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-06 |        20.3 | 10.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-09 |        20.6 |  8.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-12 |        20.9 | 10.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-13 |          21 |  8.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-18 |        21.5 |  8.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-19 |        21.6 | 11.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-24 |        22.1 |  8.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-25 |        22.2 |  8.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-03-02 |        22.7 | 11.0000000000000000
+ João Silva  | Tríceps Pulley na Polia Alta  | Tríceps | 2026-03-03 |        22.8 | 10.0000000000000000
+ João Silva  | Tríceps Testa com Barra       | Tríceps | 2026-02-03 |          20 |  9.0000000000000000
+ João Silva  | Tríceps Testa com Barra       | Tríceps | 2026-02-09 |        20.6 | 11.0000000000000000
+ João Silva  | Tríceps Testa com Barra       | Tríceps | 2026-02-13 |          21 | 11.0000000000000000
+ João Silva  | Tríceps Testa com Barra       | Tríceps | 2026-02-19 |        21.6 |  8.0000000000000000
+ João Silva  | Tríceps Testa com Barra       | Tríceps | 2026-02-25 |        22.2 | 11.0000000000000000
+ João Silva  | Tríceps Testa com Barra       | Tríceps | 2026-03-03 |        22.8 | 11.0000000000000000
+ Maria Souza | Agachamento Livre             | Pernas  | 2026-02-05 |        60.6 | 11.0000000000000000
+ Maria Souza | Agachamento Livre             | Pernas  | 2026-02-11 |        62.4 | 11.0000000000000000
+ Maria Souza | Agachamento Livre             | Pernas  | 2026-02-17 |        64.2 |  8.0000000000000000
+ Maria Souza | Agachamento Livre             | Pernas  | 2026-02-23 |          66 | 10.0000000000000000
+ Maria Souza | Agachamento Livre             | Pernas  | 2026-02-27 |        67.2 |  9.0000000000000000
+ Maria Souza | Barra Fixa (Pull-up)          | Costas  | 2026-02-04 |        20.1 |  8.0000000000000000
+ Maria Souza | Barra Fixa (Pull-up)          | Costas  | 2026-02-10 |        20.7 | 11.0000000000000000
+ Maria Souza | Barra Fixa (Pull-up)          | Costas  | 2026-02-16 |        21.3 | 11.0000000000000000
+ Maria Souza | Barra Fixa (Pull-up)          | Costas  | 2026-02-20 |        21.7 |  9.0000000000000000
+ Maria Souza | Barra Fixa (Pull-up)          | Costas  | 2026-02-26 |        22.3 | 10.0000000000000000
+ Maria Souza | Barra Fixa (Pull-up)          | Costas  | 2026-03-04 |        22.9 | 11.0000000000000000
+ Maria Souza | Cadeira Extensora             | Pernas  | 2026-02-05 |        20.2 | 10.0000000000000000
+ Maria Souza | Cadeira Extensora             | Pernas  | 2026-02-11 |        20.8 |  9.0000000000000000
+ Maria Souza | Cadeira Extensora             | Pernas  | 2026-02-17 |        21.4 |  9.0000000000000000
+ Maria Souza | Cadeira Extensora             | Pernas  | 2026-02-23 |          22 |  8.0000000000000000
+ Maria Souza | Cadeira Extensora             | Pernas  | 2026-02-27 |        22.4 | 10.0000000000000000
+ Maria Souza | Crucifixo com Halteres        | Peito   | 2026-02-03 |          20 |  8.0000000000000000
+ Maria Souza | Crucifixo com Halteres        | Peito   | 2026-02-09 |        20.6 |  8.0000000000000000
+ Maria Souza | Crucifixo com Halteres        | Peito   | 2026-02-13 |          21 | 11.0000000000000000
+ Maria Souza | Crucifixo com Halteres        | Peito   | 2026-02-19 |        21.6 |  9.0000000000000000
+ Maria Souza | Crucifixo com Halteres        | Peito   | 2026-02-25 |        22.2 |  8.0000000000000000
+ Maria Souza | Crucifixo com Halteres        | Peito   | 2026-03-03 |        22.8 | 11.0000000000000000
+ Maria Souza | Desenvolvimento com Halteres  | Ombro   | 2026-02-06 |        20.3 | 10.0000000000000000
+ Maria Souza | Desenvolvimento com Halteres  | Ombro   | 2026-02-12 |        20.9 | 10.0000000000000000
+ Maria Souza | Desenvolvimento com Halteres  | Ombro   | 2026-02-18 |        21.5 |  9.0000000000000000
+ Maria Souza | Desenvolvimento com Halteres  | Ombro   | 2026-02-24 |        22.1 |  9.0000000000000000
+ Maria Souza | Desenvolvimento com Halteres  | Ombro   | 2026-03-02 |        22.7 |  9.0000000000000000
+ Maria Souza | Elevação Lateral com Halteres | Ombro   | 2026-02-06 |        20.3 |  8.0000000000000000
+ Maria Souza | Elevação Lateral com Halteres | Ombro   | 2026-02-12 |        20.9 |  9.0000000000000000
+ Maria Souza | Elevação Lateral com Halteres | Ombro   | 2026-02-18 |        21.5 |  9.0000000000000000
+ Maria Souza | Elevação Lateral com Halteres | Ombro   | 2026-02-24 |        22.1 |  8.0000000000000000
+ Maria Souza | Elevação Lateral com Halteres | Ombro   | 2026-03-02 |        22.7 | 10.0000000000000000
+ Maria Souza | Leg Press 45°                 | Pernas  | 2026-02-05 |        80.8 |  9.0000000000000000
+ Maria Souza | Leg Press 45°                 | Pernas  | 2026-02-11 |        83.2 | 10.0000000000000000
+ Maria Souza | Leg Press 45°                 | Pernas  | 2026-02-17 |        85.6 | 10.0000000000000000
+ Maria Souza | Leg Press 45°                 | Pernas  | 2026-02-23 |          88 | 11.0000000000000000
+ Maria Souza | Leg Press 45°                 | Pernas  | 2026-02-27 |        89.6 | 11.0000000000000000
+ Maria Souza | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-03 |          20 | 11.0000000000000000
+ Maria Souza | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-09 |        20.6 |  8.0000000000000000
+ Maria Souza | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-13 |          21 | 11.0000000000000000
+ Maria Souza | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-19 |        21.6 | 11.0000000000000000
+ Maria Souza | Mergulho em Paralelas (Dips)  | Tríceps | 2026-02-25 |        22.2 | 11.0000000000000000
+ Maria Souza | Mergulho em Paralelas (Dips)  | Tríceps | 2026-03-03 |        22.8 |  8.0000000000000000
+ Maria Souza | Pulldown na Polia Alta        | Costas  | 2026-02-04 |        20.1 | 11.0000000000000000
+ Maria Souza | Pulldown na Polia Alta        | Costas  | 2026-02-10 |        20.7 | 11.0000000000000000
+ Maria Souza | Pulldown na Polia Alta        | Costas  | 2026-02-16 |        21.3 | 11.0000000000000000
+ Maria Souza | Pulldown na Polia Alta        | Costas  | 2026-02-20 |        21.7 | 11.0000000000000000
+ Maria Souza | Pulldown na Polia Alta        | Costas  | 2026-02-26 |        22.3 |  9.0000000000000000
+ Maria Souza | Pulldown na Polia Alta        | Costas  | 2026-03-04 |        22.9 |  9.0000000000000000
+ Maria Souza | Remada Curvada com Barra      | Costas  | 2026-02-04 |        20.1 | 11.0000000000000000
+ Maria Souza | Remada Curvada com Barra      | Costas  | 2026-02-10 |        20.7 | 10.0000000000000000
+ Maria Souza | Remada Curvada com Barra      | Costas  | 2026-02-16 |        21.3 | 11.0000000000000000
+ Maria Souza | Remada Curvada com Barra      | Costas  | 2026-02-20 |        21.7 | 10.0000000000000000
+ Maria Souza | Remada Curvada com Barra      | Costas  | 2026-02-26 |        22.3 | 10.0000000000000000
+ Maria Souza | Remada Curvada com Barra      | Costas  | 2026-03-04 |        22.9 | 11.0000000000000000
+ Maria Souza | Rosca Alternada com Halteres  | Bíceps  | 2026-02-04 |        20.1 |  8.0000000000000000
+ Maria Souza | Rosca Alternada com Halteres  | Bíceps  | 2026-02-10 |        20.7 |  9.0000000000000000
+ Maria Souza | Rosca Alternada com Halteres  | Bíceps  | 2026-02-16 |        21.3 |  9.0000000000000000
+ Maria Souza | Rosca Alternada com Halteres  | Bíceps  | 2026-02-20 |        21.7 | 10.0000000000000000
+ Maria Souza | Rosca Alternada com Halteres  | Bíceps  | 2026-02-26 |        22.3 | 10.0000000000000000
+ Maria Souza | Rosca Alternada com Halteres  | Bíceps  | 2026-03-04 |        22.9 |  9.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-02-04 |        20.1 | 11.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-02-06 |        20.3 |  8.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-02-10 |        20.7 |  9.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-02-12 |        20.9 | 10.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-02-16 |        21.3 | 10.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-02-18 |        21.5 |  9.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-02-20 |        21.7 |  9.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-02-24 |        22.1 | 10.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-02-26 |        22.3 |  9.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-03-02 |        22.7 | 10.0000000000000000
+ Maria Souza | Rosca Direta com Barra        | Bíceps  | 2026-03-04 |        22.9 | 10.0000000000000000
+ Maria Souza | Supino Reto com Barra         | Peito   | 2026-02-03 |          20 | 11.0000000000000000
+ Maria Souza | Supino Reto com Barra         | Peito   | 2026-02-09 |        20.6 | 10.0000000000000000
+ Maria Souza | Supino Reto com Barra         | Peito   | 2026-02-13 |          21 |  8.0000000000000000
+ Maria Souza | Supino Reto com Barra         | Peito   | 2026-02-19 |        21.6 |  8.0000000000000000
+ Maria Souza | Supino Reto com Barra         | Peito   | 2026-02-25 |        22.2 |  9.0000000000000000
+ Maria Souza | Supino Reto com Barra         | Peito   | 2026-03-03 |        22.8 |  9.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-03 |          20 |  9.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-06 |        20.3 | 11.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-09 |        20.6 |  8.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-12 |        20.9 | 11.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-13 |          21 |  9.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-18 |        21.5 |  8.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-19 |        21.6 | 11.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-24 |        22.1 | 10.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-02-25 |        22.2 |  8.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-03-02 |        22.7 |  8.0000000000000000
+ Maria Souza | Tríceps Pulley na Polia Alta  | Tríceps | 2026-03-03 |        22.8 |  9.0000000000000000
+ Maria Souza | Tríceps Testa com Barra       | Tríceps | 2026-02-03 |          20 | 11.0000000000000000
+ Maria Souza | Tríceps Testa com Barra       | Tríceps | 2026-02-09 |        20.6 | 10.0000000000000000
+ Maria Souza | Tríceps Testa com Barra       | Tríceps | 2026-02-13 |          21 | 10.0000000000000000
+ Maria Souza | Tríceps Testa com Barra       | Tríceps | 2026-02-19 |        21.6 | 11.0000000000000000
+ Maria Souza | Tríceps Testa com Barra       | Tríceps | 2026-02-25 |        22.2 | 11.0000000000000000
+ Maria Souza | Tríceps Testa com Barra       | Tríceps | 2026-03-03 |        22.8 |  9.0000000000000000
+(190 rows)
+
