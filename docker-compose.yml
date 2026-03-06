@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: workout_db
+    environment:
+      POSTGRES_DB: workout_db
+      POSTGRES_USER: workout
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workout"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - workout_network
+
+  # Node.js API Server
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: workout_api
+    ports:
+      - "3000:3000"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./node_modules:/app/node_modules
+    networks:
+      - workout_network
+    command: npm run dev
+
+  # Adminer (Database GUI)
+  adminer:
+    image: adminer:latest
+    container_name: workout_adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    networks:
+      - workout_network
+
+volumes:
+  postgres_data:
+
+networks:
+  workout_network:
+    driver: bridge
