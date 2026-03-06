@@ -1,39 +1,39 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, TextInput, Alert } from 'react-native';
-import { X, Plus, RefreshCw, Dumbbell } from 'lucide-react-native';
-import { COLORS, TYPOGRAPHY, COMPONENTS } from '../../theme';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  TouchableOpacity,
+  ScrollView,
+  TextInput,
+  Alert,
+  Platform,
+} from 'react-native';
+import { COLORS } from '../../theme';
 
 export default function AIPlanReview({ navigation }: any) {
   const [plan, setPlan] = useState([
     {
-      day: 'Segunda-feira',
-      workout: 'Peito e Tríceps',
+      day: 'Segunda',
+      workout: 'Treino A — Peito e Tríceps',
       exercises: [
-        { id: '1', name: 'Supino Reto', sets: 4, reps: '8-12', rest: 90 },
-        { id: '2', name: 'Crucifixo', sets: 3, reps: '12-15', rest: 60 },
-        { id: '3', name: 'Tríceps Pulley', sets: 3, reps: '10-12', rest: 60 },
-      ]
+        { id: '1', name: 'Supino Reto', sets: 3, reps: '10–12', rest: '60s' },
+        { id: '2', name: 'Crucifixo', sets: 3, reps: '12', rest: '60s' },
+        { id: '3', name: 'Tríceps Pulley', sets: 3, reps: '12–15', rest: '45s' },
+      ],
     },
-    {
-      day: 'Quarta-feira',
-      workout: 'Costas e Bíceps',
-      exercises: [
-        { id: '4', name: 'Puxada Aberta', sets: 4, reps: '8-12', rest: 90 },
-        { id: '5', name: 'Remada Curvada', sets: 3, reps: '10-12', rest: 90 },
-        { id: '6', name: 'Rosca Direta', sets: 3, reps: '10-12', rest: 60 },
-      ]
-    }
   ]);
 
   const removeExercise = (dayIndex: number, exId: string) => {
     const newPlan = [...plan];
-    newPlan[dayIndex].exercises = newPlan[dayIndex].exercises.filter(ex => ex.id !== exId);
+    newPlan[dayIndex].exercises = newPlan[dayIndex].exercises.filter((ex) => ex.id !== exId);
     setPlan(newPlan);
   };
 
   const updateExercise = (dayIndex: number, exId: string, field: string, value: string) => {
     const newPlan = [...plan];
-    const ex = newPlan[dayIndex].exercises.find(e => e.id === exId);
+    const ex = newPlan[dayIndex].exercises.find((e) => e.id === exId);
     if (ex) {
       (ex as any)[field] = value;
       setPlan(newPlan);
@@ -42,87 +42,73 @@ export default function AIPlanReview({ navigation }: any) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.titleContainer}>
-          <View style={styles.logoContainer}>
-            <Dumbbell size={16} color={COLORS.bg_primary} strokeWidth={3} />
-          </View>
-          <Text style={styles.title}>Revisão do Plano</Text>
-        </View>
-        <Text style={styles.subtitle}>Personalize seu treino gerado pela AI</Text>
-      </View>
-
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {plan.map((day, dayIndex) => (
-          <View key={day.day} style={styles.dayCard}>
-            <View style={styles.dayHeader}>
-              <Text style={styles.dayTitle}>{day.day}</Text>
-              <Text style={styles.workoutName}>{day.workout}</Text>
+      <View style={styles.mobileContainer}>
+        <header style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backIcon}>←</Text>
+          </TouchableOpacity>
+          <View style={styles.headerTitleRow}>
+            <Text style={styles.headerTitle}>Seu Plano Personalizado</Text>
+            <View style={styles.iaBadge}>
+              <Text style={styles.iaBadgeText}>IA 🤖</Text>
             </View>
+          </View>
+        </header>
 
-            <View style={styles.exercisesList}>
-              {day.exercises.map((ex) => (
-                <View key={ex.id} style={styles.exerciseItem}>
-                  <View style={styles.exerciseInfo}>
-                    <TextInput 
-                      style={styles.exerciseNameInput}
-                      value={ex.name}
-                      onChangeText={(val) => updateExercise(dayIndex, ex.id, 'name', val)}
-                    />
-                    <View style={styles.exerciseDetails}>
-                      <TextInput 
-                        style={styles.detailInput}
-                        value={String(ex.sets)}
-                        keyboardType="numeric"
-                        onChangeText={(val) => updateExercise(dayIndex, ex.id, 'sets', val)}
-                      />
-                      <Text style={styles.detailLabel}>séries ×</Text>
-                      <TextInput 
-                        style={styles.detailInput}
-                        value={ex.reps}
-                        onChangeText={(val) => updateExercise(dayIndex, ex.id, 'reps', val)}
-                      />
-                      <Text style={styles.detailLabel}>reps</Text>
-                    </View>
+        <ScrollView style={styles.main} showsVerticalScrollIndicator={false}>
+          <View style={styles.successBanner}>
+            <Text style={styles.successText}>
+              ✅ Plano gerado com sucesso para 4 dias/semana de hipertrofia
+            </Text>
+          </View>
+
+          <View style={styles.planList}>
+            {plan.map((day, dayIndex) => (
+              <View key={dayIndex} style={styles.dayCard}>
+                <View style={styles.dayCardHeader}>
+                  <View>
+                    <Text style={styles.dayLabel}>{day.day.toUpperCase()}</Text>
+                    <Text style={styles.workoutTitle}>{day.workout}</Text>
                   </View>
-                  
-                  <TouchableOpacity 
-                    onPress={() => removeExercise(dayIndex, ex.id)}
-                    style={styles.removeButton}
-                  >
-                    <X size={18} color={COLORS.text_muted} />
-                  </TouchableOpacity>
+                  <Text style={styles.expandIcon}>▼</Text>
                 </View>
-              ))}
-            </View>
 
-            <TouchableOpacity style={styles.addExerciseButton}>
-              <Plus size={16} color={COLORS.primary} />
-              <Text style={styles.addExerciseText}>Adicionar exercício</Text>
-            </TouchableOpacity>
+                <View style={styles.exerciseList}>
+                  {day.exercises.map((ex) => (
+                    <View key={ex.id} style={styles.exerciseItem}>
+                      <View style={styles.exerciseInfo}>
+                        <TextInput
+                          style={styles.exerciseNameInput}
+                          value={ex.name}
+                          onChangeText={(val) => updateExercise(dayIndex, ex.id, 'name', val)}
+                        />
+                        <Text style={styles.exerciseMeta}>
+                          {ex.sets}×{ex.reps} | {ex.rest} rest
+                        </Text>
+                      </View>
+                      <TouchableOpacity onPress={() => removeExercise(dayIndex, ex.id)}>
+                        <Text style={styles.editIcon}>✎</Text>
+                      </TouchableOpacity>
+                    </View>
+                  ))}
+                </View>
+              </View>
+            ))}
           </View>
-        ))}
-      </ScrollView>
+        </ScrollView>
 
-      <View style={styles.footer}>
-        <TouchableOpacity 
-          style={styles.regenerateButton}
-          onPress={() => navigation.navigate('AIPlanner')}
-        >
-          <RefreshCw size={18} color={COLORS.primary} />
-          <Text style={styles.regenerateButtonText}>Gerar novo</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity 
-          style={styles.saveButton}
-          onPress={() => {
-            Alert.alert('Sucesso', 'Plano salvo e cronograma atualizado!', [
-              { text: 'Bora treinar!', onPress: () => navigation.navigate('Home') }
-            ]);
-          }}
-        >
-          <Text style={styles.saveButtonText}>Salvar e começar</Text>
-        </TouchableOpacity>
+        <footer style={styles.footer}>
+          <TouchableOpacity
+            style={styles.saveButton}
+            onPress={() => {
+              Alert.alert('Sucesso', 'Plano salvo e cronograma atualizado!', [
+                { text: 'Bora treinar!', onPress: () => navigation.navigate('Home') },
+              ]);
+            }}
+          >
+            <Text style={styles.saveButtonText}>SALVAR E COMEÇAR</Text>
+          </TouchableOpacity>
+        </footer>
       </View>
     </SafeAreaView>
   );
@@ -131,152 +117,152 @@ export default function AIPlanReview({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.bg_primary,
-  },
-  header: {
-    padding: 24,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 4,
-  },
-  logoContainer: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: COLORS.primary,
+    backgroundColor: '#111111',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: {
-    ...TYPOGRAPHY.h1,
+  mobileContainer: {
+    width: Platform.OS === 'web' ? 390 : '100%',
+    height: Platform.OS === 'web' ? 844 : '100%',
+    backgroundColor: '#111111',
+    borderRadius: Platform.OS === 'web' ? 40 : 0,
+    borderWidth: Platform.OS === 'web' ? 1 : 0,
+    borderColor: '#2A2A2A',
+    overflow: 'hidden',
+  },
+  header: {
+    paddingTop: 48,
+    paddingHorizontal: 24,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  backIcon: {
+    color: '#FFFFFF',
     fontSize: 24,
+  },
+  headerTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  iaBadge: {
+    backgroundColor: '#F5A623',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  iaBadgeText: {
+    color: '#111111',
+    fontSize: 10,
     fontWeight: '800',
   },
-  subtitle: {
-    ...TYPOGRAPHY.body,
-    fontSize: 14,
-    color: COLORS.text_body,
+  main: {
+    flex: 1,
+    paddingHorizontal: 24,
+    marginTop: 24,
   },
-  content: {
-    padding: 24,
-    paddingBottom: 40,
-  },
-  dayCard: {
-    ...COMPONENTS.card,
-    padding: 20,
+  successBanner: {
+    backgroundColor: '#1E1E1E',
+    borderLeftWidth: 3,
+    borderLeftColor: '#F5A623',
+    padding: 16,
+    borderRadius: 8,
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0,
     marginBottom: 24,
   },
-  dayHeader: {
-    marginBottom: 20,
+  successText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    lineHeight: 20,
   },
-  dayTitle: {
-    ...TYPOGRAPHY.label,
-    color: COLORS.primary,
+  planList: {
+    gap: 16,
+    paddingBottom: 100,
+  },
+  dayCard: {
+    backgroundColor: '#1E1E1E',
+    borderRadius: 12,
+    overflow: 'hidden',
+  },
+  dayCardHeader: {
+    padding: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255,255,255,0.05)',
+  },
+  dayLabel: {
+    color: '#F5A623',
     fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1,
     marginBottom: 4,
   },
-  workoutName: {
-    ...TYPOGRAPHY.h2,
-    fontSize: 18,
-    fontWeight: '700',
+  workoutTitle: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
   },
-  exercisesList: {
-    gap: 12,
-    marginBottom: 20,
+  expandIcon: {
+    color: '#6B7280',
+    fontSize: 12,
+  },
+  exerciseList: {
+    padding: 16,
+    gap: 16,
   },
   exerciseItem: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: COLORS.bg_elevated,
-    padding: 12,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    alignItems: 'flex-start',
   },
   exerciseInfo: {
     flex: 1,
   },
   exerciseNameInput: {
-    ...TYPOGRAPHY.h3,
+    color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: '500',
     marginBottom: 4,
     padding: 0,
-    color: COLORS.text_header,
   },
-  exerciseDetails: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  detailInput: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.primary,
-    fontSize: 12,
-    fontWeight: '700',
-    backgroundColor: COLORS.bg_primary,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-    minWidth: 30,
-    textAlign: 'center',
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  detailLabel: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_muted,
+  exerciseMeta: {
+    color: '#6B7280',
     fontSize: 12,
   },
-  removeButton: {
-    padding: 8,
-  },
-  addExerciseButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    paddingVertical: 12,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: COLORS.border,
-    borderRadius: 8,
-  },
-  addExerciseText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.primary,
-    fontSize: 13,
-    fontWeight: '600',
+  editIcon: {
+    color: '#F5A623',
+    fontSize: 14,
+    marginLeft: 16,
   },
   footer: {
-    flexDirection: 'row',
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
     padding: 24,
-    gap: 12,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.border,
-  },
-  regenerateButton: {
-    ...COMPONENTS.buttonSecondary,
-    flex: 1,
-    flexDirection: 'row',
-    gap: 8,
-  },
-  regenerateButtonText: {
-    ...COMPONENTS.buttonSecondary.textStyle,
-    fontSize: 13,
+    paddingBottom: 40,
+    backgroundColor: '#111111',
   },
   saveButton: {
-    ...COMPONENTS.buttonPrimary,
-    flex: 1.5,
+    height: 56,
+    backgroundColor: '#F5A623',
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   saveButtonText: {
-    ...COMPONENTS.buttonPrimary.textStyle,
-    fontSize: 13,
+    color: '#111111',
+    fontSize: 14,
+    fontWeight: '700',
+    letterSpacing: 1,
   },
 });

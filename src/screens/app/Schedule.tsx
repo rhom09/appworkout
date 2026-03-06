@@ -1,123 +1,88 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, FlatList, Dimensions } from 'react-native';
-import { ChevronRight, Plus, X, Dumbbell } from 'lucide-react-native';
-import { COLORS, TYPOGRAPHY, COMPONENTS } from '../../theme';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  TouchableOpacity,
+  ScrollView,
+  Platform,
+} from 'react-native';
+import { COLORS } from '../../theme';
 
 const DAYS = [
-  { id: 0, name: 'Domingo' },
-  { id: 1, name: 'Segunda-feira' },
-  { id: 2, name: 'Terça-feira' },
-  { id: 3, name: 'Quarta-feira' },
-  { id: 4, name: 'Quinta-feira' },
-  { id: 5, name: 'Sexta-feira' },
-  { id: 6, name: 'Sábado' },
+  { id: 1, short: 'Seg', name: 'Segunda-feira' },
+  { id: 2, short: 'Ter', name: 'Terça-feira' },
+  { id: 3, short: 'Qua', name: 'Quarta-feira' },
+  { id: 4, short: 'Qui', name: 'Quinta-feira' },
+  { id: 5, short: 'Sex', name: 'Sexta-feira' },
+  { id: 6, short: 'Sáb', name: 'Sábado' },
+  { id: 0, short: 'Dom', name: 'Domingo' },
 ];
 
 export default function Schedule({ navigation }: any) {
   const [schedule, setSchedule] = useState<Record<number, string>>({
-    1: 'Hipertrofia A',
-    3: 'Hipertrofia B',
-    5: 'Hipertrofia C',
+    1: 'Treino A — Peito e Tríceps',
+    3: 'Treino B — Costas e Bíceps',
+    5: 'Treino C — Pernas',
+    6: 'Treino D — Ombro e Abdomen',
   });
-
-  const [showPicker, setShowPicker] = useState(false);
-  const [selectedDay, setSelectedDay] = useState<number | null>(null);
-
-  const templates = [
-    { id: '1', name: 'Hipertrofia A' },
-    { id: '2', name: 'Hipertrofia B' },
-    { id: '3', name: 'Hipertrofia C' },
-    { id: '4', name: 'Cardio HIIT' },
-    { id: '5', name: 'Full Body' },
-  ];
-
-  const handleSelectTemplate = (templateName: string) => {
-    if (selectedDay !== null) {
-      setSchedule(prev => ({ ...prev, [selectedDay]: templateName }));
-      setShowPicker(false);
-      setSelectedDay(null);
-    }
-  };
-
-  const handleRemoveTemplate = (dayId: number) => {
-    const newSchedule = { ...schedule };
-    delete newSchedule[dayId];
-    setSchedule(newSchedule);
-  };
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.titleContainer}>
-          <View style={styles.logoContainer}>
-            <Dumbbell size={16} color={COLORS.bg_primary} strokeWidth={3} />
-          </View>
-          <Text style={styles.title}>Cronograma</Text>
-        </View>
-        <Text style={styles.subtitle}>Organize sua semana de treinos</Text>
-      </View>
+      <View style={styles.mobileContainer}>
+        <header style={styles.header}>
+          <Text style={styles.headerTitle}>Minha Semana</Text>
+        </header>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {DAYS.map((day) => (
-          <TouchableOpacity 
-            key={day.id} 
-            style={styles.dayCard}
-            onPress={() => {
-              setSelectedDay(day.id);
-              setShowPicker(true);
-            }}
-          >
-            <View style={styles.dayInfo}>
-              <Text style={styles.dayName}>{day.name}</Text>
-              <Text style={[styles.workoutName, !schedule[day.id] && styles.restText]}>
-                {schedule[day.id] || 'Descanso 😴'}
-              </Text>
-            </View>
-            
-            <View style={styles.actions}>
-              {schedule[day.id] ? (
-                <TouchableOpacity 
-                  onPress={() => handleRemoveTemplate(day.id)}
-                  style={styles.removeButton}
+        <ScrollView style={styles.main} showsVerticalScrollIndicator={false}>
+          <View style={styles.dayList}>
+            {DAYS.map((day) => {
+              const isRestDay = !schedule[day.id];
+              return (
+                <TouchableOpacity
+                  key={day.id}
+                  style={[
+                    styles.dayCard,
+                    { borderLeftColor: isRestDay ? '#3F3F46' : '#F5A623' },
+                  ]}
+                  activeOpacity={0.7}
                 >
-                  <X size={18} color={COLORS.text_muted} />
+                  <View style={styles.dayInfo}>
+                    <Text style={[styles.dayLabel, isRestDay && styles.dayLabelRest]}>
+                      {day.short.toUpperCase()}
+                    </Text>
+                    <Text style={[styles.workoutTitle, isRestDay && styles.workoutTitleRest]}>
+                      {schedule[day.id] || 'Descanso 😴'}
+                    </Text>
+                  </View>
+                  <Text style={styles.editIcon}>✎</Text>
                 </TouchableOpacity>
-              ) : (
-                <Plus size={20} color={COLORS.primary} />
-              )}
-            </View>
+              );
+            })}
+          </View>
+        </ScrollView>
+
+        {/* Bottom Navigation Mockup for Visual Consistency */}
+        <nav style={styles.navBar}>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Home')}>
+            <Text style={styles.navIcon}>⌂</Text>
+            <Text style={styles.navText}>Início</Text>
           </TouchableOpacity>
-        ))}
-      </ScrollView>
-
-      {showPicker && (
-        <View style={styles.modalOverlay}>
-          <View style={styles.bottomSheet}>
-            <View style={styles.dragHandle} />
-            <View style={styles.sheetHeader}>
-              <Text style={styles.sheetTitle}>Selecionar Treino</Text>
-              <TouchableOpacity onPress={() => setShowPicker(false)}>
-                <X size={24} color={COLORS.text_muted} />
-              </TouchableOpacity>
-            </View>
-            
-            <FlatList 
-              data={templates}
-              keyExtractor={item => item.id}
-              renderItem={({ item }) => (
-                <TouchableOpacity 
-                  style={styles.templateItem}
-                  onPress={() => handleSelectTemplate(item.name)}
-                >
-                  <Text style={styles.templateName}>{item.name}</Text>
-                  <ChevronRight size={20} color={COLORS.text_muted} />
-                </TouchableOpacity>
-              )}
-              contentContainerStyle={styles.sheetList}
-            />
-          </View>
-        </View>
-      )}
+          <TouchableOpacity style={styles.navItem}>
+            <Text style={[styles.navIcon, styles.navIconActive]}>⚖</Text>
+            <Text style={[styles.navText, styles.navTextActive]}>Treinos</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem}>
+            <Text style={styles.navIcon}>📅</Text>
+            <Text style={styles.navText}>Plano</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Profile')}>
+            <Text style={styles.navIcon}>👤</Text>
+            <Text style={styles.navText}>Perfil</Text>
+          </TouchableOpacity>
+        </nav>
+      </View>
     </SafeAreaView>
   );
 }
@@ -125,121 +90,105 @@ export default function Schedule({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.bg_primary,
-  },
-  header: {
-    padding: 24,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 4,
-  },
-  logoContainer: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: COLORS.primary,
+    backgroundColor: '#111111',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: {
-    ...TYPOGRAPHY.h1,
+  mobileContainer: {
+    width: Platform.OS === 'web' ? 390 : '100%',
+    height: Platform.OS === 'web' ? 844 : '100%',
+    backgroundColor: '#111111',
+    borderRadius: Platform.OS === 'web' ? 40 : 0,
+    borderWidth: Platform.OS === 'web' ? 1 : 0,
+    borderColor: '#2A2A2A',
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  header: {
+    paddingTop: 56,
+    paddingHorizontal: 24,
+    marginBottom: 24,
+  },
+  headerTitle: {
+    color: '#FFFFFF',
     fontSize: 24,
-    fontWeight: '800',
+    fontWeight: '700',
+    letterSpacing: -0.5,
   },
-  subtitle: {
-    ...TYPOGRAPHY.body,
-    fontSize: 14,
-    color: COLORS.text_body,
+  main: {
+    flex: 1,
+    paddingHorizontal: 24,
   },
-  content: {
-    padding: 24,
+  dayList: {
     gap: 12,
+    paddingBottom: 120,
   },
   dayCard: {
-    ...COMPONENTS.card,
+    backgroundColor: '#1E1E1E',
+    borderRadius: 12,
+    borderLeftWidth: 3,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: 20,
+    padding: 16,
   },
   dayInfo: {
     flex: 1,
   },
-  dayName: {
-    ...TYPOGRAPHY.label,
-    color: COLORS.text_muted,
-    fontSize: 10,
+  dayLabel: {
+    color: '#F5A623',
+    fontSize: 11,
+    fontWeight: '800',
     marginBottom: 4,
   },
-  workoutName: {
-    ...TYPOGRAPHY.h3,
-    fontSize: 16,
-    fontWeight: '700',
+  dayLabelRest: {
+    color: '#6B7280',
   },
-  restText: {
-    color: COLORS.text_muted,
+  workoutTitle: {
+    color: '#FFFFFF',
+    fontSize: 14,
     fontWeight: '500',
   },
-  actions: {
+  workoutTitleRest: {
+    color: '#6B7280',
+  },
+  editIcon: {
+    color: '#F5A623',
+    fontSize: 18,
     marginLeft: 16,
   },
-  removeButton: {
-    padding: 8,
-  },
-  modalOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(17, 17, 17, 0.8)',
-    justifyContent: 'flex-end',
-  },
-  bottomSheet: {
-    backgroundColor: COLORS.bg_primary,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    maxHeight: '70%',
-    paddingTop: 12,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  dragHandle: {
-    width: 40,
-    height: 4,
-    backgroundColor: COLORS.bg_elevated,
-    borderRadius: 2,
-    alignSelf: 'center',
-    marginBottom: 24,
-  },
-  sheetHeader: {
+  navBar: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 80,
+    backgroundColor: 'rgba(17, 17, 17, 0.95)',
+    borderTopWidth: 1,
+    borderTopColor: '#2A2A2A',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 24,
-    marginBottom: 20,
+    justifyContent: 'space-around',
+    paddingBottom: 20,
   },
-  sheetTitle: {
-    ...TYPOGRAPHY.h2,
+  navItem: {
+    alignItems: 'center',
+    gap: 4,
+  },
+  navIcon: {
     fontSize: 20,
+    color: '#6B7280',
   },
-  sheetList: {
-    paddingHorizontal: 24,
-    paddingBottom: 40,
+  navIconActive: {
+    color: '#F5A623',
   },
-  templateItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+  navText: {
+    fontSize: 10,
+    color: '#6B7280',
+    fontWeight: '500',
   },
-  templateName: {
-    ...TYPOGRAPHY.body,
-    fontSize: 16,
-    fontWeight: '600',
-    color: COLORS.text_header,
+  navTextActive: {
+    color: '#F5A623',
+    fontWeight: '700',
   },
 });

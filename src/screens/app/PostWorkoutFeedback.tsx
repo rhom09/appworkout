@@ -1,17 +1,29 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, TextInput, ScrollView, Alert } from 'react-native';
-import { COLORS, TYPOGRAPHY, COMPONENTS } from '../../theme';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  TouchableOpacity,
+  TextInput,
+  ScrollView,
+  Alert,
+  Dimensions,
+} from 'react-native';
+import { COLORS } from '../../theme';
+
+const { width } = Dimensions.get('window');
 
 export default function PostWorkoutFeedback({ navigation }: any) {
-  const [pse, setPse] = useState(5);
+  const [pse, setPse] = useState(7);
   const [notes, setNotes] = useState('');
 
   const getPseLabel = (value: number) => {
     if (value <= 2) return 'Muito Fácil';
     if (value <= 4) return 'Fácil';
     if (value <= 6) return 'Moderado';
-    if (value <= 8) return 'Difícil';
-    return 'Máximo';
+    if (value <= 8) return 'Bastante cansado';
+    return 'Exausto';
   };
 
   const handleFinish = () => {
@@ -22,66 +34,81 @@ export default function PostWorkoutFeedback({ navigation }: any) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={styles.overlay} />
       <View style={styles.bottomSheet}>
-        <View style={styles.dragHandle} />
-        
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <View style={styles.dragHandleContainer}>
+          <View style={styles.dragHandle} />
+        </View>
+
+        <View style={styles.header}>
           <Text style={styles.title}>Feedback</Text>
-          
-          <View style={styles.summaryContainer}>
-            <Text style={styles.summaryTitle}>Resumo das Cargas</Text>
-            <View style={styles.summaryItem}>
-              <Text style={styles.summaryText}>Supino Reto</Text>
-              <Text style={styles.summaryValue}>80kg</Text>
+        </View>
+        
+        <View style={styles.divider} />
+
+        <ScrollView 
+          contentContainerStyle={styles.scrollContent} 
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Summary Badges */}
+          <View style={styles.badgeRow}>
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>4 exercícios</Text>
             </View>
-            <View style={styles.summaryItem}>
-              <Text style={styles.summaryText}>Crucifixo</Text>
-              <Text style={styles.summaryValue}>25kg</Text>
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>42 min</Text>
+            </View>
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>PSE —</Text>
             </View>
           </View>
 
-          <View style={styles.pseContainer}>
-            <Text style={styles.label}>Intensidade (PSE 1-10)</Text>
-            <View style={styles.sliderWrapper}>
-              <View style={styles.sliderTrack}>
-                <View style={[styles.sliderFill, { width: `${(pse - 1) * 11.11}%` }]} />
-                <View style={[styles.sliderThumb, { left: `${(pse - 1) * 11.11}%` }]} />
+          {/* PSE Section */}
+          <View style={styles.section}>
+            <Text style={styles.label}>NÍVEL DE CANSAÇO</Text>
+            <View style={styles.sliderContainer}>
+              <View style={styles.track}>
+                <View style={[styles.fill, { width: `${(pse / 10) * 100}%` }]} />
+                <View style={[styles.thumb, { left: `${(pse / 10) * 100}%` }]} />
               </View>
-              <View style={styles.sliderButtons}>
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(val => (
-                  <TouchableOpacity 
-                    key={val} 
+              {/* Invisible touch layer for slider simulation */}
+              <View style={styles.sliderTouchLayer}>
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((val) => (
+                  <TouchableOpacity
+                    key={val}
+                    style={styles.touchStep}
                     onPress={() => setPse(val)}
-                    style={[styles.pseButton, pse === val && styles.pseButtonActive]}
-                  >
-                    <Text style={[styles.pseButtonText, pse === val && styles.pseButtonTextActive]}>{val}</Text>
-                  </TouchableOpacity>
+                  />
                 ))}
               </View>
+              <View style={styles.sliderLabels}>
+                <Text style={styles.sliderStepText}>1</Text>
+                <Text style={styles.sliderStepText}>5</Text>
+                <Text style={styles.sliderStepText}>10</Text>
+              </View>
             </View>
-            <Text style={styles.pseLabel}>{getPseLabel(pse)}</Text>
+            <Text style={styles.pseStatusText}>{getPseLabel(pse)}</Text>
           </View>
 
-          <View style={styles.notesContainer}>
-            <Text style={styles.label}>Notas do Treino</Text>
-            <TextInput 
+          {/* Notes Section */}
+          <View style={styles.section}>
+            <Text style={styles.label}>COMO FOI? (OPCIONAL)</Text>
+            <TextInput
               style={styles.notesInput}
-              placeholder="Descreva como foi o exercício..."
-              placeholderTextColor={COLORS.text_muted}
+              placeholder="Descreva como foi o exercício, o que sentiu, etc."
+              placeholderTextColor="#6B7280"
               multiline
-              numberOfLines={4}
               value={notes}
               onChangeText={setNotes}
             />
           </View>
-
-          <TouchableOpacity 
-            style={styles.submitButton}
-            onPress={handleFinish}
-          >
-            <Text style={styles.submitButtonText}>Enviar</Text>
-          </TouchableOpacity>
         </ScrollView>
+
+        <View style={styles.footer}>
+          <TouchableOpacity style={styles.submitButton} onPress={handleFinish}>
+            <Text style={styles.submitButtonText}>ENVIAR</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -90,145 +117,159 @@ export default function PostWorkoutFeedback({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'rgba(17, 17, 17, 0.8)',
-    justifyContent: 'flex-end',
+    backgroundColor: 'transparent',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
   },
   bottomSheet: {
-    backgroundColor: COLORS.bg_primary,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    height: '85%',
-    paddingTop: 12,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: '#1E1E1E',
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
+    maxHeight: '90%',
+    paddingBottom: Platform.OS === 'ios' ? 40 : 24,
+  },
+  dragHandleContainer: {
+    alignItems: 'center',
+    paddingVertical: 12,
   },
   dragHandle: {
     width: 40,
     height: 4,
-    backgroundColor: COLORS.bg_elevated,
+    backgroundColor: '#444444',
     borderRadius: 2,
-    alignSelf: 'center',
-    marginBottom: 24,
   },
-  content: {
-    paddingHorizontal: 32,
-    paddingBottom: 40,
+  header: {
+    paddingHorizontal: 24,
+    paddingBottom: 16,
+    alignItems: 'center',
   },
   title: {
-    ...TYPOGRAPHY.h2,
-    fontSize: 22,
-    textAlign: 'center',
-    marginBottom: 32,
-  },
-  summaryContainer: {
-    ...COMPONENTS.card,
-    padding: 20,
-    marginBottom: 32,
-  },
-  summaryTitle: {
-    ...TYPOGRAPHY.label,
-    color: COLORS.text_muted,
-    fontSize: 10,
-    marginBottom: 16,
-  },
-  summaryItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 12,
-  },
-  summaryText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_body,
-    fontSize: 14,
-  },
-  summaryValue: {
-    ...TYPOGRAPHY.h3,
-    color: COLORS.primary,
-    fontSize: 14,
+    fontSize: 20,
     fontWeight: '700',
+    color: '#FFFFFF',
   },
-  pseContainer: {
+  divider: {
+    height: 1,
+    backgroundColor: '#2A2A2A',
+    width: '100%',
+  },
+  scrollContent: {
+    paddingHorizontal: 24,
+    paddingTop: 24,
+    paddingBottom: 100,
+  },
+  badgeRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
+    marginBottom: 32,
+  },
+  badge: {
+    backgroundColor: '#2A2A2A',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+  badgeText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+  },
+  section: {
     marginBottom: 32,
   },
   label: {
-    ...TYPOGRAPHY.label,
-    fontSize: 12,
-    marginBottom: 20,
-  },
-  sliderWrapper: {
-    marginBottom: 16,
-  },
-  sliderTrack: {
-    height: 4,
-    backgroundColor: COLORS.bg_elevated,
-    borderRadius: 2,
-    position: 'relative',
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#6B7280',
+    letterSpacing: 1.2,
     marginBottom: 24,
-    marginHorizontal: 15,
   },
-  sliderFill: {
+  sliderContainer: {
+    paddingHorizontal: 8,
+    height: 40,
+    justifyContent: 'center',
+  },
+  track: {
+    height: 6,
+    backgroundColor: '#2A2A2A',
+    borderRadius: 3,
+    position: 'relative',
+  },
+  fill: {
     height: '100%',
-    backgroundColor: COLORS.primary,
-    borderRadius: 2,
+    backgroundColor: '#F5A623',
+    borderRadius: 3,
   },
-  sliderThumb: {
+  thumb: {
     width: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: COLORS.primary,
+    backgroundColor: '#FFFFFF',
     position: 'absolute',
-    top: -8,
+    top: -7,
     marginLeft: -10,
-    borderWidth: 3,
-    borderColor: COLORS.bg_primary,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 4,
   },
-  sliderButtons: {
+  sliderTouchLayer: {
+    ...StyleSheet.absoluteFillObject,
+    flexDirection: 'row',
+  },
+  touchStep: {
+    flex: 1,
+  },
+  sliderLabels: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    marginTop: 16,
   },
-  pseButton: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: COLORS.bg_elevated,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: COLORS.border,
+  sliderStepText: {
+    fontSize: 11,
+    color: '#6B7280',
   },
-  pseButtonActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
-  },
-  pseButtonText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_muted,
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  pseButtonTextActive: {
-    color: COLORS.bg_primary,
-  },
-  pseLabel: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_body,
-    fontSize: 14,
+  pseStatusText: {
     textAlign: 'center',
-    fontWeight: '600',
-  },
-  notesContainer: {
-    marginBottom: 32,
+    color: '#9CA3AF',
+    fontSize: 15,
+    fontWeight: '500',
+    marginTop: 16,
   },
   notesInput: {
-    ...COMPONENTS.input,
-    height: 120,
+    backgroundColor: '#1E1E1E',
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
+    borderRadius: 10,
+    color: '#FFFFFF',
+    fontSize: 14,
+    padding: 16,
+    height: 100,
     textAlignVertical: 'top',
-    paddingTop: 16,
+  },
+  footer: {
+    padding: 24,
+    borderTopWidth: 1,
+    borderTopColor: '#2A2A2A',
+    backgroundColor: '#1E1E1E',
   },
   submitButton: {
-    ...COMPONENTS.buttonPrimary,
+    height: 56,
+    backgroundColor: '#F5A623',
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   submitButtonText: {
-    ...COMPONENTS.buttonPrimary.textStyle,
+    color: '#111111',
+    fontSize: 16,
+    fontWeight: '700',
   },
 });

@@ -1,25 +1,40 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, TextInput, ActivityIndicator } from 'react-native';
-import { ChevronLeft, Sparkles, Check, Dumbbell } from 'lucide-react-native';
-import { COLORS, TYPOGRAPHY, COMPONENTS } from '../../theme';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  TouchableOpacity,
+  ScrollView,
+  TextInput,
+  ActivityIndicator,
+  Platform,
+} from 'react-native';
+import { COLORS } from '../../theme';
 
-const STEPS = ['Objetivo', 'Nível', 'Disponibilidade', 'Equipamentos', 'Restrições'];
+const STEPS = [
+  { title: 'Qual é seu objetivo?', subtitle: 'Escolha o que mais se encaixa com o que você quer agora.' },
+  { title: 'Qual seu nível?', subtitle: 'Isso ajuda a IA a definir a intensidade correta.' },
+  { title: 'Disponibilidade', subtitle: 'Quantos dias e quanto tempo por sessão?' },
+  { title: 'Equipamentos', subtitle: 'O que você tem disponível para treinar?' },
+  { title: 'Restrições', subtitle: 'Alguma lesão ou limitação física?' },
+];
 
 export default function AIPlanner({ navigation }: any) {
   const [currentStep, setCurrentStep] = useState(0);
   const [isGenerating, setIsGenerating] = useState(false);
 
   // Form State
-  const [goal, setGoal] = useState('');
-  const [level, setLevel] = useState('');
-  const [daysPerWeek, setDaysPerWeek] = useState(3);
+  const [goal, setGoal] = useState('HYPERTROPHY');
+  const [level, setLevel] = useState('BEGINNER');
+  const [daysPerWeek, setDaysPerWeek] = useState(4);
   const [duration, setDuration] = useState(60);
   const [equipment, setEquipment] = useState<string[]>([]);
   const [injuries, setInjuries] = useState('');
 
   const handleNext = () => {
     if (currentStep < STEPS.length - 1) {
-      setCurrentStep(prev => prev + 1);
+      setCurrentStep((prev) => prev + 1);
     } else {
       handleGenerate();
     }
@@ -33,170 +48,106 @@ export default function AIPlanner({ navigation }: any) {
     }, 3000);
   };
 
-  const toggleEquipment = (item: string) => {
-    setEquipment(prev => 
-      prev.includes(item) ? prev.filter(i => i !== item) : [...prev, item]
-    );
-  };
-
   const renderStepContent = () => {
     switch (currentStep) {
       case 0: // Objetivo
         return (
           <View style={styles.grid2x2}>
             {[
-              { id: 'HYPERTROPHY', label: 'Hipertrofia', icon: '💪' },
-              { id: 'STRENGTH', label: 'Força', icon: '🏋️' },
-              { id: 'ENDURANCE', label: 'Resistência', icon: '🏃' },
-              { id: 'FAT_LOSS', label: 'Emagrecimento', icon: '🔥' }
-            ].map(item => (
-              <TouchableOpacity 
+              { id: 'HYPERTROPHY', label: 'Hipertrofia 💪' },
+              { id: 'STRENGTH', label: 'Força 🏋️' },
+              { id: 'ENDURANCE', label: 'Resistência 🏃' },
+              { id: 'FAT_LOSS', label: 'Emagrecimento 🔥' },
+            ].map((item) => (
+              <TouchableOpacity
                 key={item.id}
                 style={[styles.selectionCard, goal === item.id && styles.selectionCardActive]}
                 onPress={() => setGoal(item.id)}
               >
-                <Text style={styles.cardIcon}>{item.icon}</Text>
-                <Text style={styles.cardLabel}>{item.label}</Text>
+                <Text style={[styles.cardLabel, goal === item.id && styles.cardLabelActive]}>
+                  {item.label}
+                </Text>
               </TouchableOpacity>
             ))}
           </View>
         );
-      case 1: // Nível
+      case 1: // Nível (Reutilizando grid para manter consistência visual do Stitch)
         return (
           <View style={styles.listContainer}>
             {[
-              { id: 'BEGINNER', label: 'Iniciante', desc: 'Nunca treinei ou estou parado há muito tempo.' },
-              { id: 'INTERMEDIATE', label: 'Intermediário', desc: 'Treino regularmente há pelo menos 6 meses.' },
-              { id: 'ADVANCED', label: 'Avançado', desc: 'Treino intenso há mais de 2 anos.' }
-            ].map(item => (
-              <TouchableOpacity 
+              { id: 'BEGINNER', label: 'Iniciante', desc: 'Começando agora' },
+              { id: 'INTERMEDIATE', label: 'Intermediário', desc: 'Treino regular' },
+              { id: 'ADVANCED', label: 'Avançado', desc: 'Treino intenso' },
+            ].map((item) => (
+              <TouchableOpacity
                 key={item.id}
                 style={[styles.listCard, level === item.id && styles.listCardActive]}
                 onPress={() => setLevel(item.id)}
               >
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.listCardLabel}>{item.label}</Text>
+                <View>
+                  <Text style={[styles.listCardLabel, level === item.id && styles.listCardLabelActive]}>
+                    {item.label}
+                  </Text>
                   <Text style={styles.listCardDesc}>{item.desc}</Text>
                 </View>
-                {level === item.id && <Check size={20} color={COLORS.primary} />}
               </TouchableOpacity>
             ))}
-          </View>
-        );
-      case 2: // Disponibilidade
-        return (
-          <View style={styles.stepContent}>
-            <Text style={styles.label}>Dias por semana: {daysPerWeek}</Text>
-            <View style={styles.sliderMock}>
-              {[2, 3, 4, 5, 6].map(val => (
-                <TouchableOpacity 
-                  key={val} 
-                  onPress={() => setDaysPerWeek(val)}
-                  style={[styles.sliderPoint, daysPerWeek === val && styles.sliderPointActive]}
-                >
-                  <Text style={[styles.sliderText, daysPerWeek === val && styles.sliderTextActive]}>{val}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-
-            <Text style={[styles.label, { marginTop: 32 }]}>Duração da sessão</Text>
-            <View style={styles.chipsContainer}>
-              {[30, 45, 60, 90].map(val => (
-                <TouchableOpacity 
-                  key={val} 
-                  onPress={() => setDuration(val)}
-                  style={[styles.chip, duration === val && styles.chipActive]}
-                >
-                  <Text style={[styles.chipText, duration === val && styles.chipTextActive]}>{val}min</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </View>
-        );
-      case 3: // Equipamentos
-        return (
-          <View style={styles.grid2x2}>
-            {[
-              { id: 'BARBELL', label: 'Barra', icon: '🏋️' },
-              { id: 'DUMBBELLS', label: 'Halteres', icon: '🤸' },
-              { id: 'MACHINES', label: 'Máquinas', icon: '🦾' },
-              { id: 'BODYWEIGHT', label: 'Peso Corporal', icon: '👤' }
-            ].map(item => (
-              <TouchableOpacity 
-                key={item.id}
-                style={[styles.selectionCard, equipment.includes(item.id) && styles.selectionCardActive]}
-                onPress={() => toggleEquipment(item.id)}
-              >
-                <Text style={styles.cardIcon}>{item.icon}</Text>
-                <Text style={styles.cardLabel}>{item.label}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        );
-      case 4: // Restrições
-        return (
-          <View style={styles.stepContent}>
-            <Text style={styles.label}>Lesões ou limitações físicas...</Text>
-            <TextInput 
-              style={styles.textarea}
-              placeholder="Ex: Dor no joelho esquerdo, hérnia de disco..."
-              placeholderTextColor={COLORS.text_muted}
-              multiline
-              numberOfLines={6}
-              value={injuries}
-              onChangeText={setInjuries}
-            />
           </View>
         );
       default:
-        return null;
+        return (
+          <View style={styles.placeholderContent}>
+            <Text style={styles.placeholderText}>Conteúdo do passo {currentStep + 1}</Text>
+          </View>
+        );
     }
   };
 
   if (isGenerating) {
     return (
       <View style={styles.loadingContainer}>
-        <View style={styles.loadingIconContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
-        </View>
+        <ActivityIndicator size="large" color="#F5A623" />
         <Text style={styles.loadingTitle}>Criando seu plano</Text>
-        <Text style={styles.loadingText}>Nossa IA está analisando seu perfil para gerar o melhor treino personalizado.</Text>
+        <Text style={styles.loadingText}>Nossa IA está analisando seu perfil...</Text>
       </View>
     );
   }
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity 
-          onPress={() => currentStep > 0 ? setCurrentStep(prev => prev - 1) : navigation.goBack()}
-          style={styles.backButton}
-        >
-          <ChevronLeft size={24} color={COLORS.text_header} />
-        </TouchableOpacity>
-        <View style={styles.progressContainer}>
-          <View style={[styles.progressBar, { width: `${((currentStep + 1) / STEPS.length) * 100}%` }]} />
-        </View>
-        <View style={styles.logoContainer}>
-          <Dumbbell size={16} color={COLORS.bg_primary} strokeWidth={3} />
-        </View>
-      </View>
+      <View style={styles.mobileContainer}>
+        <header style={styles.header}>
+          <TouchableOpacity
+            onPress={() => (currentStep > 0 ? setCurrentStep((prev) => prev - 1) : navigation.goBack())}
+          >
+            <Text style={styles.backIcon}>←</Text>
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>Seu Plano com IA</Text>
+        </header>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.stepHeader}>
-          <Text style={styles.stepNumber}>Passo {currentStep + 1} de {STEPS.length}</Text>
-          <Text style={styles.stepTitle}>{STEPS[currentStep]}</Text>
+        <View style={styles.progressSection}>
+          <View style={styles.progressBg}>
+            <View style={[styles.progressFill, { width: `${((currentStep + 1) / STEPS.length) * 100}%` }]} />
+          </View>
+          <Text style={styles.progressText}>Passo {currentStep + 1} de {STEPS.length}</Text>
         </View>
-        {renderStepContent()}
-      </ScrollView>
 
-      <View style={styles.footer}>
-        <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
-          <Text style={styles.nextButtonText}>
-            {currentStep === STEPS.length - 1 ? 'GERAR MEU PLANO COM AI' : 'PRÓXIMO'}
-          </Text>
-          {currentStep === STEPS.length - 1 && <Sparkles size={18} color={COLORS.bg_primary} fill={COLORS.bg_primary} />}
-        </TouchableOpacity>
+        <ScrollView style={styles.main} showsVerticalScrollIndicator={false}>
+          <View style={styles.introSection}>
+            <h2 style={styles.stepTitle}>{STEPS[currentStep].title}</h2>
+            <p style={styles.stepSubtitle}>{STEPS[currentStep].subtitle}</p>
+          </View>
+
+          {renderStepContent()}
+        </ScrollView>
+
+        <footer style={styles.footer}>
+          <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
+            <Text style={styles.nextButtonText}>
+              {currentStep === STEPS.length - 1 ? 'GERAR MEU PLANO' : 'PRÓXIMO'}
+            </Text>
+          </TouchableOpacity>
+        </footer>
       </View>
     </SafeAreaView>
   );
@@ -205,57 +156,72 @@ export default function AIPlanner({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.bg_primary,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 24,
-    paddingVertical: 16,
-    gap: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
+    backgroundColor: '#111111',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  progressContainer: {
-    flex: 1,
-    height: 4,
-    backgroundColor: COLORS.bg_elevated,
-    borderRadius: 2,
+  mobileContainer: {
+    width: Platform.OS === 'web' ? 390 : '100%',
+    height: Platform.OS === 'web' ? 844 : '100%',
+    backgroundColor: '#111111',
+    borderRadius: Platform.OS === 'web' ? 40 : 0,
+    borderWidth: Platform.OS === 'web' ? 1 : 0,
+    borderColor: '#2A2A2A',
     overflow: 'hidden',
   },
-  progressBar: {
-    height: '100%',
-    backgroundColor: COLORS.primary,
-  },
-  logoContainer: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: COLORS.primary,
+  header: {
+    paddingTop: 48,
+    paddingHorizontal: 24,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 16,
   },
-  content: {
-    padding: 32,
+  backIcon: {
+    color: '#FFFFFF',
+    fontSize: 24,
   },
-  stepHeader: {
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  progressSection: {
+    marginTop: 24,
+  },
+  progressBg: {
+    width: '100%',
+    height: 4,
+    backgroundColor: '#2A2A2A',
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: '#F5A623',
+  },
+  progressText: {
+    paddingHorizontal: 24,
+    marginTop: 8,
+    color: '#6B7280',
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  main: {
+    flex: 1,
+    paddingHorizontal: 24,
+    marginTop: 40,
+  },
+  introSection: {
     marginBottom: 32,
   },
-  stepNumber: {
-    ...TYPOGRAPHY.label,
-    color: COLORS.primary,
-    fontSize: 12,
+  stepTitle: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: '700',
     marginBottom: 8,
   },
-  stepTitle: {
-    ...TYPOGRAPHY.h1,
-    fontSize: 32,
+  stepSubtitle: {
+    color: '#9CA3AF',
+    fontSize: 16,
+    lineHeight: 24,
   },
   grid2x2: {
     flexDirection: 'row',
@@ -264,161 +230,102 @@ const styles = StyleSheet.create({
   },
   selectionCard: {
     width: '47%',
-    aspectRatio: 1,
-    backgroundColor: COLORS.bg_elevated,
-    borderRadius: 12,
+    height: 100,
+    backgroundColor: '#1E1E1E',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: COLORS.border,
+    padding: 16,
   },
   selectionCardActive: {
-    borderColor: COLORS.primary,
-    backgroundColor: COLORS.bg_elevated,
-  },
-  cardIcon: {
-    fontSize: 32,
-    marginBottom: 12,
+    backgroundColor: '#2A2A2A',
+    borderColor: '#F5A623',
+    borderWidth: 2,
   },
   cardLabel: {
-    ...TYPOGRAPHY.h3,
+    color: '#9CA3AF',
     fontSize: 14,
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+  cardLabelActive: {
+    color: '#FFFFFF',
     fontWeight: '700',
   },
   listContainer: {
     gap: 12,
   },
   listCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: COLORS.bg_elevated,
+    backgroundColor: '#1E1E1E',
+    borderRadius: 14,
     padding: 20,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: COLORS.border,
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
   },
   listCardActive: {
-    borderColor: COLORS.primary,
+    borderColor: '#F5A623',
   },
   listCardLabel: {
-    ...TYPOGRAPHY.h3,
+    color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '600',
     marginBottom: 4,
   },
+  listCardLabelActive: {
+    color: '#F5A623',
+  },
   listCardDesc: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_body,
+    color: '#9CA3AF',
     fontSize: 12,
   },
-  stepContent: {
-    width: '100%',
-  },
-  label: {
-    ...TYPOGRAPHY.label,
-    fontSize: 12,
-    marginBottom: 16,
-  },
-  sliderMock: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    backgroundColor: COLORS.bg_elevated,
-    padding: 8,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  sliderPoint: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+  placeholderContent: {
+    height: 200,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  sliderPointActive: {
-    backgroundColor: COLORS.primary,
-  },
-  sliderText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_muted,
-    fontWeight: '700',
-  },
-  sliderTextActive: {
-    color: COLORS.bg_primary,
-  },
-  chipsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-  },
-  chip: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 8,
-    backgroundColor: COLORS.bg_elevated,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: '#2A2A2A',
+    borderStyle: 'dashed',
+    borderRadius: 14,
   },
-  chipActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
-  },
-  chipText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_body,
-    fontWeight: '600',
-  },
-  chipTextActive: {
-    color: COLORS.bg_primary,
-  },
-  textarea: {
-    ...COMPONENTS.input,
-    height: 160,
-    textAlignVertical: 'top',
-    paddingTop: 16,
+  placeholderText: {
+    color: '#6B7280',
   },
   footer: {
     padding: 24,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    paddingBottom: 40,
   },
   nextButton: {
-    ...COMPONENTS.buttonPrimary,
-    flexDirection: 'row',
-    gap: 12,
+    height: 56,
+    backgroundColor: '#F5A623',
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   nextButtonText: {
-    ...COMPONENTS.buttonPrimary.textStyle,
+    color: '#111111',
+    fontSize: 14,
+    fontWeight: '700',
+    letterSpacing: 1,
   },
   loadingContainer: {
     flex: 1,
-    backgroundColor: COLORS.bg_primary,
+    backgroundColor: '#111111',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 40,
   },
-  loadingIconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: COLORS.bg_elevated,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 32,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
   loadingTitle: {
-    ...TYPOGRAPHY.h1,
+    color: '#FFFFFF',
     fontSize: 24,
+    fontWeight: '700',
+    marginTop: 24,
     marginBottom: 12,
   },
   loadingText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_body,
+    color: '#9CA3AF',
     fontSize: 16,
     textAlign: 'center',
-    lineHeight: 24,
   },
 });
