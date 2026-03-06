@@ -1,94 +1,139 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Animated } from 'react-native';
-import { ChevronLeft, ChevronRight, Droplets, Dumbbell } from 'lucide-react-native';
-import { COLORS, TYPOGRAPHY, COMPONENTS } from '../../theme';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  TouchableOpacity,
+  ScrollView,
+  Platform,
+} from 'react-native';
+import { COLORS } from '../../theme';
 import api from '../../services/api';
 
-export default function Hydration() {
-  const [consumed, setConsumed] = useState(0);
+export default function Hydration({ navigation }: any) {
+  const [consumed, setConsumed] = useState(3500);
   const [goal, setGoal] = useState(3000);
-  const [fillAnim] = useState(new Animated.Value(0));
-
-  useEffect(() => {
-    const percentage = Math.min(consumed / goal, 1);
-    Animated.timing(fillAnim, {
-      toValue: percentage,
-      duration: 500,
-      useNativeDriver: false,
-    }).start();
-  }, [consumed, goal]);
 
   const addWater = async (amount: number) => {
     try {
-      setConsumed(prev => prev + amount);
-      await api.post('/hydration/add', { amount });
+      setConsumed((prev) => prev + amount);
+      // api.post('/hydration/add', { amount }); // Comentado para preview
     } catch (error) {
       console.error('Erro ao adicionar água:', error);
     }
   };
 
-  const Glass = ({ amount, size }: { amount: number, size: number }) => (
-    <TouchableOpacity 
-      style={[styles.glassContainer, { width: size, height: size + 20 }]} 
+  const removeWater = (amount: number) => {
+    setConsumed((prev) => Math.max(0, prev - amount));
+  };
+
+  const Cup = ({ amount, fillHeight }: { amount: number; fillHeight: string }) => (
+    <TouchableOpacity
+      style={styles.cupContainer}
       onPress={() => addWater(amount)}
       activeOpacity={0.7}
     >
-      <View style={[styles.glass, { width: size, height: size }]}>
-        <View style={styles.waterFill} />
-        <Text style={styles.glassText}>{amount}ml</Text>
+      <View style={styles.cupShape}>
+        <View style={[styles.waterFill, { height: fillHeight }]} />
       </View>
+      <Text style={styles.cupLabel}>{amount}ml</Text>
     </TouchableOpacity>
   );
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.titleContainer}>
-          <View style={styles.logoContainer}>
-            <Dumbbell size={16} color={COLORS.bg_primary} strokeWidth={3} />
-          </View>
-          <Text style={styles.title}>Hidrate-se</Text>
-        </View>
-        <View style={styles.dateNavigator}>
-          <ChevronLeft size={20} color={COLORS.text_muted} />
-          <Text style={styles.dateText}>Novembro 2024</Text>
-          <ChevronRight size={20} color={COLORS.text_muted} />
-        </View>
-      </View>
+      <View style={styles.mobileContainer}>
+        <header style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backIcon}>←</Text>
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>Hidrate-se</Text>
+        </header>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.mainDisplay}>
-          <View style={styles.progressCircle}>
-            <Animated.View 
-              style={[
-                styles.progressFill, 
-                { 
-                  height: fillAnim.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: ['0%', '100%']
-                  }) 
-                }
-              ]} 
-            />
-            <View style={styles.displayTextContainer}>
-              <Text style={styles.consumedValue}>{consumed}</Text>
-              <Text style={styles.unit}>ml</Text>
+        <ScrollView style={styles.main} showsVerticalScrollIndicator={false}>
+          {/* Calendar Section */}
+          <View style={styles.calendarSection}>
+            <View style={styles.calendarHeader}>
+              <Text style={styles.navArrow}>‹</Text>
+              <Text style={styles.calendarDate}>
+                Novembro <Text style={styles.calendarYear}>2024</Text>
+              </Text>
+              <Text style={styles.navArrow}>›</Text>
+            </View>
+            <View style={styles.daysRow}>
+              {['SEG', 'TER', 'QUA', 'QUI', 'SEX'].map((day, index) => {
+                const isToday = day === 'QUA';
+                return (
+                  <View key={day} style={styles.dayItem}>
+                    <Text style={[styles.dayName, isToday && styles.dayNameActive]}>{day}</Text>
+                    {isToday ? (
+                      <View style={styles.todayCircle}>
+                        <Text style={styles.todayText}>20</Text>
+                      </View>
+                    ) : (
+                      <Text style={styles.dayNum}>{18 + index}</Text>
+                    )}
+                  </View>
+                );
+              })}
             </View>
           </View>
-        </View>
 
-        <View style={styles.glassesRow}>
-          <Glass amount={100} size={60} />
-          <Glass amount={250} size={80} />
-          <Glass amount={400} size={100} />
-        </View>
+          {/* Consumption Display */}
+          <View style={styles.consumptionSection}>
+            <Text style={styles.sectionLabel}>SEU CONSUMO DIÁRIO (ML)</Text>
+            <View style={styles.counterRow}>
+              <TouchableOpacity style={styles.counterBtn} onPress={() => removeWater(100)}>
+                <Text style={styles.counterIcon}>−</Text>
+              </TouchableOpacity>
+              <Text style={styles.consumptionValue}>{consumed}</Text>
+              <TouchableOpacity style={styles.counterBtn} onPress={() => addWater(100)}>
+                <Text style={styles.counterIcon}>+</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
 
-        <View style={styles.goalCard}>
-          <Text style={styles.goalLabel}>Meta de consumo de água (ml)</Text>
-          <Text style={styles.goalValue}>{goal}</Text>
-          <Text style={styles.goalNote}>Meta calculada com base nas suas medidas corporais</Text>
-        </View>
-      </ScrollView>
+          {/* Cups Row */}
+          <View style={styles.cupsRow}>
+            <Cup amount={100} fillHeight="40%" />
+            <Cup amount={250} fillHeight="65%" />
+            <Cup amount={400} fillHeight="85%" />
+          </View>
+
+          {/* Goal Card */}
+          <View style={styles.goalCard}>
+            <Text style={styles.goalLabel}>Meta de consumo de água (ml)</Text>
+            <View style={styles.goalValueRow}>
+              <Text style={styles.goalValue}>{goal}</Text>
+              <Text style={styles.goalUnit}>/ dia</Text>
+            </View>
+            <Text style={styles.goalDesc}>
+              Mantenha-se hidratado para otimizar seus treinos e recuperação muscular.
+            </Text>
+          </View>
+        </ScrollView>
+
+        {/* Navigation Mock */}
+        <nav style={styles.navBar}>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Home')}>
+            <Text style={styles.navIcon}>⌂</Text>
+            <Text style={styles.navText}>Início</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Templates')}>
+            <Text style={styles.navIcon}>⚖</Text>
+            <Text style={styles.navText}>Treinos</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem}>
+            <Text style={[styles.navIcon, styles.navIconActive]}>💧</Text>
+            <Text style={[styles.navText, styles.navTextActive]}>Hidratação</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Profile')}>
+            <Text style={styles.navIcon}>👤</Text>
+            <Text style={styles.navText}>Perfil</Text>
+          </TouchableOpacity>
+        </nav>
+      </View>
     </SafeAreaView>
   );
 }
@@ -96,140 +141,234 @@ export default function Hydration() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.bg_primary,
-  },
-  header: {
-    padding: 24,
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 12,
-  },
-  logoContainer: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: COLORS.primary,
+    backgroundColor: '#111111',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: {
-    ...TYPOGRAPHY.h1,
-    fontSize: 24,
-    fontWeight: '800',
+  mobileContainer: {
+    width: Platform.OS === 'web' ? 390 : '100%',
+    height: Platform.OS === 'web' ? 844 : '100%',
+    backgroundColor: '#111111',
+    borderRadius: Platform.OS === 'web' ? 40 : 0,
+    borderWidth: Platform.OS === 'web' ? 1 : 0,
+    borderColor: '#2A2A2A',
+    overflow: 'hidden',
+    position: 'relative',
   },
-  dateNavigator: {
+  header: {
+    paddingTop: 56,
+    paddingHorizontal: 24,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
+    marginBottom: 24,
   },
-  dateText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_body,
+  backIcon: {
+    color: '#FFFFFF',
+    fontSize: 24,
+  },
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 24,
+    fontWeight: '700',
+  },
+  main: {
+    flex: 1,
+  },
+  calendarSection: {
+    paddingHorizontal: 24,
+    marginBottom: 32,
+  },
+  calendarHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  navArrow: {
+    color: '#6B7280',
+    fontSize: 20,
+  },
+  calendarDate: {
+    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '600',
   },
-  content: {
-    padding: 24,
-    alignItems: 'center',
-  },
-  mainDisplay: {
-    marginVertical: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  progressCircle: {
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    backgroundColor: COLORS.bg_elevated,
-    borderWidth: 4,
-    borderColor: COLORS.border,
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  progressFill: {
-    position: 'absolute',
-    bottom: 0,
-    width: '100%',
-    backgroundColor: '#2196F3',
-    opacity: 0.3,
-  },
-  displayTextContainer: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-  },
-  consumedValue: {
-    ...TYPOGRAPHY.h1,
-    fontSize: 48,
-    fontWeight: '800',
-  },
-  unit: {
-    ...TYPOGRAPHY.body,
-    fontSize: 18,
-    color: COLORS.text_muted,
+  calendarYear: {
+    color: '#6B7280',
     marginLeft: 4,
   },
-  glassesRow: {
+  daysRow: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'center',
-    gap: 24,
-    marginBottom: 48,
-  },
-  glassContainer: {
+    justifyContent: 'space-between',
     alignItems: 'center',
   },
-  glass: {
-    backgroundColor: COLORS.bg_elevated,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: COLORS.border,
+  dayItem: {
+    alignItems: 'center',
+    minWidth: 45,
+  },
+  dayName: {
+    fontSize: 12,
+    color: '#6B7280',
+    marginBottom: 8,
+  },
+  dayNameActive: {
+    color: '#F5A623',
+    fontWeight: '700',
+  },
+  dayNum: {
+    fontSize: 14,
+    color: '#9CA3AF',
+  },
+  todayCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#F5A623',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  todayText: {
+    color: '#111111',
+    fontWeight: '700',
+    fontSize: 14,
+  },
+  consumptionSection: {
+    alignItems: 'center',
+    marginBottom: 40,
+  },
+  sectionLabel: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: '#6B7280',
+    letterSpacing: 1.5,
+    marginBottom: 16,
+  },
+  counterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 32,
+  },
+  counterBtn: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  counterIcon: {
+    color: '#FFFFFF',
+    fontSize: 24,
+  },
+  consumptionValue: {
+    fontSize: 52,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  cupsRow: {
+    flexDirection: 'row',
+    paddingHorizontal: 24,
+    justifyContent: 'space-between',
+    marginBottom: 40,
+  },
+  cupContainer: {
+    alignItems: 'center',
+    flex: 1,
+    gap: 12,
+  },
+  cupShape: {
+    width: '80%',
+    aspectRatio: 4 / 5,
+    backgroundColor: '#1E1E1E',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.05)',
+    borderRadius: 4,
     overflow: 'hidden',
+    // Simulating the polygon clip-path for RN
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
   },
   waterFill: {
     position: 'absolute',
     bottom: 0,
-    width: '100%',
-    height: '40%',
-    backgroundColor: '#2196F3',
-    opacity: 0.5,
+    left: 0,
+    right: 0,
+    backgroundColor: '#60A5FA',
   },
-  glassText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_header,
+  cupLabel: {
+    color: '#9CA3AF',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   goalCard: {
-    ...COMPONENTS.card,
-    width: '100%',
-    padding: 24,
+    marginHorizontal: 24,
+    backgroundColor: '#1E1E1E',
+    borderRadius: 14,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
+    marginBottom: 120,
   },
   goalLabel: {
-    ...TYPOGRAPHY.label,
-    fontSize: 10,
+    fontSize: 12,
+    color: '#6B7280',
+    fontWeight: '500',
+    marginBottom: 8,
+  },
+  goalValueRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 8,
     marginBottom: 8,
   },
   goalValue: {
-    ...TYPOGRAPHY.h1,
-    color: COLORS.primary,
     fontSize: 32,
-    fontWeight: '800',
-    marginBottom: 8,
+    fontWeight: '700',
+    color: '#F5A623',
   },
-  goalNote: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_body,
-    fontSize: 12,
-    lineHeight: 18,
+  goalUnit: {
+    fontSize: 14,
+    color: '#6B7280',
+  },
+  goalDesc: {
+    fontSize: 11,
+    color: '#6B7280',
+    lineHeight: 16,
+  },
+  navBar: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 80,
+    backgroundColor: 'rgba(17, 17, 17, 0.95)',
+    borderTopWidth: 1,
+    borderTopColor: '#2A2A2A',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingBottom: 20,
+  },
+  navItem: {
+    alignItems: 'center',
+    gap: 4,
+  },
+  navIcon: {
+    fontSize: 20,
+    color: '#6B7280',
+  },
+  navIconActive: {
+    color: '#F5A623',
+  },
+  navText: {
+    fontSize: 10,
+    color: '#6B7280',
+    fontWeight: '500',
+  },
+  navTextActive: {
+    color: '#F5A623',
+    fontWeight: '700',
   },
 });

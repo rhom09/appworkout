@@ -1,93 +1,103 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
-import { TrendingUp, BarChart2, Activity, ChevronDown, Dumbbell } from 'lucide-react-native';
-import { COLORS, TYPOGRAPHY, COMPONENTS } from '../../theme';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  ScrollView,
+  TouchableOpacity,
+  Platform,
+} from 'react-native';
+import { COLORS } from '../../theme';
 import PlanGate from '../../components/PlanGate';
-
-const { width } = Dimensions.get('window');
 
 export default function Progress({ navigation }: any) {
   const [selectedExercise, setSelectedExercise] = useState('Supino Reto');
 
+  const VolumeBar = ({ label, percentage }: { label: string; percentage: string }) => (
+    <View style={styles.barRow}>
+      <Text style={styles.barLabel}>{label}</Text>
+      <View style={styles.barTrack}>
+        <View style={[styles.barFill, { width: percentage }]} />
+      </View>
+    </View>
+  );
+
+  const ProSection = ({ title, subtitle, icon, feature }: any) => (
+    <View style={styles.proCard}>
+      <View style={styles.proContentBlur}>
+        <Text style={styles.proTitle}>{title}</Text>
+        <Text style={styles.proSubtitle}>{subtitle}</Text>
+        <View style={styles.chartMock} />
+      </View>
+      <View style={styles.proOverlay}>
+        <Text style={styles.lockIcon}>🔒</Text>
+        <Text style={styles.proOverlayTitle}>Disponível no Plano Pro</Text>
+        <Text style={styles.proOverlaySubtitle}>{feature}</Text>
+        <TouchableOpacity style={styles.proButton}>
+          <Text style={styles.proButtonText}>DESBLOQUEAR PRO</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.titleContainer}>
-          <View style={styles.logoContainer}>
-            <Dumbbell size={16} color={COLORS.bg_primary} strokeWidth={3} />
-          </View>
-          <Text style={styles.title}>Evolução</Text>
-        </View>
-        <Text style={styles.subtitle}>Acompanhe seus resultados</Text>
-      </View>
+      <View style={styles.mobileContainer}>
+        <header style={styles.header}>
+          <Text style={styles.headerTitle}>Progresso</Text>
+        </header>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Gráfico 1: ACWR (Pro) */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Activity size={18} color={COLORS.primary} />
-            <Text style={styles.sectionTitle}>ACWR (Carga de Trabalho)</Text>
-          </View>
-          <PlanGate feature="Monitoramento de ACWR">
-            <View style={styles.chartPlaceholder}>
-              <View style={styles.acwrLegend}>
-                <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: COLORS.primary }]} /><Text style={styles.legendText}>Aguda</Text></View>
-                <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: COLORS.text_muted }]} /><Text style={styles.legendText}>Crônica</Text></View>
-              </View>
-              <View style={styles.mockChart}>
-                <View style={[styles.mockLine, { backgroundColor: COLORS.primary, height: 2, top: '40%' }]} />
-                <View style={[styles.mockLine, { backgroundColor: COLORS.text_muted, height: 2, top: '60%' }]} />
-                <View style={[styles.mockArea, { backgroundColor: 'rgba(255,0,0,0.05)', height: '30%', top: 0 }]} />
-              </View>
-              <Text style={styles.chartLabel}>Ratio: 1.1 (Ideal ✅)</Text>
+        <ScrollView style={styles.main} showsVerticalScrollIndicator={false}>
+          {/* Volume Semanal */}
+          <View style={styles.sectionCard}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Volume Semanal</Text>
+              <Text style={styles.sectionSubtitle}>Últimas 4 semanas</Text>
             </View>
-          </PlanGate>
-        </View>
-
-        {/* Gráfico 2: Volume Semanal (Todos) */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <BarChart2 size={18} color={COLORS.primary} />
-            <Text style={styles.sectionTitle}>Volume Semanal (kg)</Text>
-          </View>
-          <View style={styles.chartPlaceholder}>
-            <View style={styles.mockBarChart}>
-              {[40, 65, 80, 55, 90].map((h, i) => (
-                <View key={i} style={[styles.mockBar, { height: `${h}%` }]} />
-              ))}
-            </View>
-            <View style={styles.barLabels}>
-              <Text style={styles.barLabel}>S1</Text>
-              <Text style={styles.barLabel}>S2</Text>
-              <Text style={styles.barLabel}>S3</Text>
-              <Text style={styles.barLabel}>S4</Text>
-              <Text style={styles.barLabel}>S5</Text>
+            <View style={styles.volumeBars}>
+              <VolumeBar label="S1" percentage="40%" />
+              <VolumeBar label="S2" percentage="55%" />
+              <VolumeBar label="S3" percentage="75%" />
+              <VolumeBar label="S4" percentage="90%" />
             </View>
           </View>
-        </View>
 
-        {/* Gráfico 3: Progressão de Carga (Pro) */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <TrendingUp size={18} color={COLORS.primary} />
-            <Text style={styles.sectionTitle}>Progressão de Carga</Text>
-          </View>
-          
-          <TouchableOpacity style={styles.exerciseSelector}>
-            <Text style={styles.exerciseSelectorText}>{selectedExercise}</Text>
-            <ChevronDown size={16} color={COLORS.text_muted} />
+          {/* ACWR (Pro) */}
+          <ProSection
+            title="ACWR"
+            subtitle="Carga de treinamento"
+            feature="Analise sua fadiga e risco de lesão com ACWR"
+          />
+
+          {/* Progressão de Carga (Pro) */}
+          <ProSection
+            title="Progressão de Carga"
+            subtitle="Evolução por exercício"
+            feature="Acompanhe sua evolução de força em cada exercício"
+          />
+        </ScrollView>
+
+        {/* Navigation Mock */}
+        <nav style={styles.navBar}>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Home')}>
+            <Text style={styles.navIcon}>⌂</Text>
+            <Text style={styles.navText}>Início</Text>
           </TouchableOpacity>
-
-          <PlanGate feature="Gráficos de Progressão">
-            <View style={styles.chartPlaceholder}>
-              <View style={styles.mockChart}>
-                <View style={[styles.mockLine, { backgroundColor: COLORS.primary, height: 2, top: '50%', transform: [{ rotate: '-15deg' }] }]} />
-              </View>
-              <Text style={styles.chartLabel}>Evolução: +15% este mês</Text>
-            </View>
-          </PlanGate>
-        </View>
-      </ScrollView>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Templates')}>
+            <Text style={styles.navIcon}>⚖</Text>
+            <Text style={styles.navText}>Treinos</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Hydration')}>
+            <Text style={styles.navIcon}>💧</Text>
+            <Text style={styles.navText}>Hidratação</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem}>
+            <Text style={[styles.navIcon, styles.navIconActive]}>👤</Text>
+            <Text style={[styles.navText, styles.navTextActive]}>Perfil</Text>
+          </TouchableOpacity>
+        </nav>
+      </View>
     </SafeAreaView>
   );
 }
@@ -95,143 +105,177 @@ export default function Progress({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.bg_primary,
-  },
-  header: {
-    padding: 24,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 4,
-  },
-  logoContainer: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: COLORS.primary,
+    backgroundColor: '#111111',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: {
-    ...TYPOGRAPHY.h1,
-    fontSize: 24,
+  mobileContainer: {
+    width: Platform.OS === 'web' ? 390 : '100%',
+    height: Platform.OS === 'web' ? 844 : '100%',
+    backgroundColor: '#111111',
+    borderRadius: Platform.OS === 'web' ? 40 : 0,
+    borderWidth: Platform.OS === 'web' ? 1 : 0,
+    borderColor: '#2A2A2A',
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  header: {
+    paddingTop: 56,
+    paddingHorizontal: 24,
+    marginBottom: 24,
+  },
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 30,
     fontWeight: '800',
+    letterSpacing: -1,
   },
-  subtitle: {
-    ...TYPOGRAPHY.body,
-    fontSize: 14,
-    color: COLORS.text_body,
+  main: {
+    flex: 1,
+    paddingHorizontal: 24,
   },
-  content: {
-    padding: 24,
-    gap: 32,
-    paddingBottom: 40,
-  },
-  section: {
-    width: '100%',
+  sectionCard: {
+    backgroundColor: '#1E1E1E',
+    borderRadius: 14,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
+    marginBottom: 24,
   },
   sectionHeader: {
+    marginBottom: 24,
+  },
+  sectionTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  sectionSubtitle: {
+    color: '#6B7280',
+    fontSize: 14,
+  },
+  volumeBars: {
+    gap: 16,
+  },
+  barRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    marginBottom: 16,
-  },
-  sectionTitle: {
-    ...TYPOGRAPHY.h3,
-    fontSize: 16,
-    fontWeight: '700',
-  },
-  chartPlaceholder: {
-    ...COMPONENTS.card,
-    padding: 20,
-    minHeight: 200,
-  },
-  acwrLegend: {
-    flexDirection: 'row',
-    gap: 16,
-    marginBottom: 20,
-  },
-  legendItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  legendText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_muted,
-    fontSize: 12,
-  },
-  mockChart: {
-    height: 100,
-    width: '100%',
-    position: 'relative',
-    marginBottom: 16,
-  },
-  mockLine: {
-    position: 'absolute',
-    width: '100%',
-  },
-  mockArea: {
-    position: 'absolute',
-    width: '100%',
-  },
-  chartLabel: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_body,
-    fontSize: 12,
-    textAlign: 'center',
-    fontWeight: '600',
-  },
-  mockBarChart: {
-    height: 120,
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-    paddingHorizontal: 10,
-    marginBottom: 12,
-  },
-  mockBar: {
-    width: 30,
-    backgroundColor: COLORS.primary,
-    borderRadius: 4,
-  },
-  barLabels: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 10,
   },
   barLabel: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_muted,
-    fontSize: 10,
-    width: 30,
-    textAlign: 'center',
+    color: '#6B7280',
+    fontSize: 12,
+    width: 20,
   },
-  exerciseSelector: {
+  barTrack: {
+    flex: 1,
+    height: 12,
+    backgroundColor: '#2A2A2A',
+    borderRadius: 6,
+    overflow: 'hidden',
+  },
+  barFill: {
+    height: '100%',
+    backgroundColor: '#F5A623',
+    borderRadius: 6,
+  },
+  proCard: {
+    backgroundColor: '#1E1E1E',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
+    marginBottom: 24,
+    position: 'relative',
+    overflow: 'hidden',
+  },
+  proContentBlur: {
+    padding: 20,
+    opacity: 0.3,
+  },
+  proTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  proSubtitle: {
+    color: '#6B7280',
+    fontSize: 14,
+    marginBottom: 16,
+  },
+  chartMock: {
+    height: 120,
+    backgroundColor: '#2A2A2A',
+    borderRadius: 8,
+  },
+  proOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  lockIcon: {
+    fontSize: 32,
+    marginBottom: 12,
+  },
+  proOverlayTitle: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  proOverlaySubtitle: {
+    color: '#9CA3AF',
+    fontSize: 12,
+    textAlign: 'center',
+    marginBottom: 24,
+  },
+  proButton: {
+    width: '100%',
+    paddingVertical: 12,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: '#F5A623',
+    alignItems: 'center',
+  },
+  proButtonText: {
+    color: '#F5A623',
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 1,
+  },
+  navBar: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 80,
+    backgroundColor: 'rgba(17, 17, 17, 0.95)',
+    borderTopWidth: 1,
+    borderTopColor: '#2A2A2A',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: COLORS.bg_elevated,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: 8,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    justifyContent: 'space-around',
+    paddingBottom: 20,
   },
-  exerciseSelectorText: {
-    ...TYPOGRAPHY.body,
-    fontSize: 14,
-    fontWeight: '600',
-    color: COLORS.text_header,
+  navItem: {
+    alignItems: 'center',
+    gap: 4,
+  },
+  navIcon: {
+    fontSize: 20,
+    color: '#6B7280',
+  },
+  navIconActive: {
+    color: '#F5A623',
+  },
+  navText: {
+    fontSize: 10,
+    color: '#6B7280',
+    fontWeight: '500',
+  },
+  navTextActive: {
+    color: '#F5A623',
+    fontWeight: '700',
   },
 });
