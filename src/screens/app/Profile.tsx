@@ -1,7 +1,15 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Alert } from 'react-native';
-import { Settings, ChevronRight, Zap, CreditCard, LogOut, ShieldCheck, Dumbbell } from 'lucide-react-native';
-import { COLORS, TYPOGRAPHY, COMPONENTS } from '../../theme';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  TouchableOpacity,
+  ScrollView,
+  Alert,
+  Platform,
+} from 'react-native';
+import { COLORS } from '../../theme';
 import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
 
@@ -10,88 +18,115 @@ export default function Profile({ navigation }: any) {
 
   const handleManageSubscription = async () => {
     try {
-      const response = await api.post('/billing/portal');
+      // const response = await api.post('/billing/portal'); // Comentado para preview
       Alert.alert('Redirecionando', 'Você será levado ao portal do Stripe.');
     } catch (error) {
       Alert.alert('Erro', 'Não foi possível acessar o portal de cobrança.');
     }
   };
 
+  const MenuItem = ({ label, icon, onPress, isDanger }: any) => (
+    <TouchableOpacity
+      style={[styles.menuItem, isDanger && styles.menuItemDanger]}
+      onPress={onPress}
+    >
+      <Text style={[styles.menuItemText, isDanger && styles.menuItemTextDanger]}>{label}</Text>
+      {!isDanger && <Text style={styles.chevron}>›</Text>}
+    </TouchableOpacity>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.titleContainer}>
-          <View style={styles.logoContainer}>
-            <Dumbbell size={16} color={COLORS.bg_primary} strokeWidth={3} />
-          </View>
-          <Text style={styles.title}>Perfil</Text>
-        </View>
-        <TouchableOpacity style={styles.settingsButton}>
-          <Settings size={24} color={COLORS.text_header} />
-        </TouchableOpacity>
-      </View>
+      <View style={styles.mobileContainer}>
+        <header style={styles.header}>
+          <Text style={styles.headerTitle}>Perfil</Text>
+        </header>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.profileHeader}>
-          <View style={styles.avatarContainer}>
-            <Text style={styles.avatarText}>
-              {user?.name?.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
-            </Text>
+        <ScrollView style={styles.main} showsVerticalScrollIndicator={false}>
+          {/* User Info Card */}
+          <View style={styles.userCard}>
+            <View style={styles.avatarWrapper}>
+              <View style={styles.avatar}>
+                <Text style={styles.avatarText}>
+                  {user?.name?.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2) || 'LB'}
+                </Text>
+              </View>
+              <TouchableOpacity style={styles.cameraBtn}>
+                <Text style={styles.cameraIcon}>📷</Text>
+              </TouchableOpacity>
+            </View>
+            <View style={styles.userInfo}>
+              <View style={styles.nameRow}>
+                <Text style={styles.userName}>{user?.name || 'Usuário'}</Text>
+                <View style={styles.planBadge}>
+                  <Text style={styles.planBadgeText}>{isPro ? 'PRO' : 'FREE'}</Text>
+                </View>
+              </View>
+              <Text style={styles.userEmail}>{user?.email || 'email@exemplo.com'}</Text>
+            </View>
           </View>
-          <Text style={styles.userName}>{user?.name}</Text>
-          <Text style={styles.userEmail}>{user?.email}</Text>
-          
-          <View style={[styles.planBadge, isPro ? styles.planBadgePro : styles.planBadgeFree]}>
-            {isPro && <Zap size={14} color={COLORS.bg_primary} style={{ marginRight: 4 }} fill={COLORS.bg_primary} />}
-            <Text style={[styles.planBadgeText, isPro ? styles.planBadgeTextPro : styles.planBadgeTextFree]}>
-              {isPro ? 'PRO ⚡' : 'FREE'}
-            </Text>
-          </View>
-          {isPro && <Text style={styles.expiryText}>Assinatura ativa até 12/12/2024</Text>}
-        </View>
 
-        {!isPro ? (
-          <TouchableOpacity 
-            style={styles.upgradeCard}
-            onPress={() => navigation.navigate('Upgrade')}
-          >
-            <View style={styles.upgradeContent}>
+          {/* Upgrade Section */}
+          {!isPro && (
+            <View style={styles.upgradeSection}>
               <Text style={styles.upgradeTitle}>Faça upgrade para Pro</Text>
               <View style={styles.benefitList}>
-                <Text style={styles.benefitItem}>• AI ilimitada</Text>
-                <Text style={styles.benefitItem}>• Histórico completo</Text>
-                <Text style={styles.benefitItem}>• Sem anúncios</Text>
+                <View style={styles.benefitItem}>
+                  <Text style={styles.checkIcon}>✓</Text>
+                  <Text style={styles.benefitText}>Treinos personalizados ilimitados</Text>
+                </View>
+                <View style={styles.benefitItem}>
+                  <Text style={styles.checkIcon}>✓</Text>
+                  <Text style={styles.benefitText}>Análise de progresso avançada</Text>
+                </View>
+                <View style={styles.benefitItem}>
+                  <Text style={styles.checkIcon}>✓</Text>
+                  <Text style={styles.benefitText}>Suporte prioritário 24/7</Text>
+                </View>
               </View>
-              <View style={styles.upgradeButton}>
-                <Text style={styles.upgradeButtonText}>VER PLANOS</Text>
-              </View>
+              <TouchableOpacity
+                style={styles.upgradeBtn}
+                onPress={() => navigation.navigate('Upgrade')}
+              >
+                <Text style={styles.upgradeBtnText}>VER PLANOS</Text>
+              </TouchableOpacity>
             </View>
-            <Zap size={48} color={COLORS.primary} style={styles.upgradeIcon} fill={COLORS.primary} />
-          </TouchableOpacity>
-        ) : (
-          <TouchableOpacity 
-            style={styles.manageCard}
-            onPress={handleManageSubscription}
-          >
-            <CreditCard size={24} color={COLORS.primary} />
-            <Text style={styles.manageText}>Gerenciar assinatura</Text>
-            <ChevronRight size={20} color={COLORS.text_muted} />
-          </TouchableOpacity>
-        )}
+          )}
 
-        <View style={styles.menuSection}>
-          <TouchableOpacity style={styles.menuItem}>
-            <ShieldCheck size={20} color={COLORS.text_muted} />
-            <Text style={styles.menuItemText}>Privacidade e Segurança</Text>
-            <ChevronRight size={20} color={COLORS.text_muted} />
+          {/* Menu Section */}
+          <View style={styles.menuSection}>
+            <MenuItem label="Editar perfil" />
+            <MenuItem label="Notificações" />
+            <MenuItem label="Privacidade" />
+            <MenuItem label="Sobre o app" />
+            {isPro && <MenuItem label="Gerenciar assinatura" onPress={handleManageSubscription} />}
+          </View>
+
+          <TouchableOpacity style={styles.logoutBtn} onPress={logout}>
+            <Text style={styles.logoutBtnText}>Sair da conta</Text>
           </TouchableOpacity>
-          
-          <TouchableOpacity style={styles.menuItem} onPress={logout}>
-            <LogOut size={20} color={COLORS.danger} />
-            <Text style={[styles.menuItemText, { color: COLORS.danger }]}>Sair da conta</Text>
+        </ScrollView>
+
+        {/* Navigation Mock */}
+        <nav style={styles.navBar}>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Home')}>
+            <Text style={styles.navIcon}>⌂</Text>
+            <Text style={styles.navText}>Início</Text>
           </TouchableOpacity>
-        </View>
-      </ScrollView>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Templates')}>
+            <Text style={styles.navIcon}>⚖</Text>
+            <Text style={styles.navText}>Treinos</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Hydration')}>
+            <Text style={styles.navIcon}>💧</Text>
+            <Text style={styles.navText}>Hidratação</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem}>
+            <Text style={[styles.navIcon, styles.navIconActive]}>👤</Text>
+            <Text style={[styles.navText, styles.navTextActive]}>Perfil</Text>
+          </TouchableOpacity>
+        </nav>
+      </View>
     </SafeAreaView>
   );
 }
@@ -99,184 +134,214 @@ export default function Profile({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.bg_primary,
+    backgroundColor: '#111111',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mobileContainer: {
+    width: Platform.OS === 'web' ? 390 : '100%',
+    height: Platform.OS === 'web' ? 844 : '100%',
+    backgroundColor: '#111111',
+    borderRadius: Platform.OS === 'web' ? 40 : 0,
+    borderWidth: Platform.OS === 'web' ? 1 : 0,
+    borderColor: '#2A2A2A',
+    overflow: 'hidden',
+    position: 'relative',
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    paddingTop: 56,
     paddingHorizontal: 24,
-    paddingVertical: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    marginBottom: 24,
   },
-  titleContainer: {
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 30,
+    fontWeight: '800',
+    letterSpacing: -1,
+  },
+  main: {
+    flex: 1,
+    paddingHorizontal: 24,
+  },
+  userCard: {
+    backgroundColor: '#1E1E1E',
+    borderRadius: 16,
+    padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 16,
+    marginBottom: 24,
   },
-  logoContainer: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: COLORS.primary,
+  avatarWrapper: {
+    position: 'relative',
+  },
+  avatar: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: '#F5A623',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  title: {
-    ...TYPOGRAPHY.h2,
-    fontSize: 20,
-    fontWeight: '800',
-  },
-  settingsButton: {
-    width: 40,
-    height: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  content: {
-    padding: 24,
-  },
-  profileHeader: {
-    alignItems: 'center',
-    marginBottom: 40,
-  },
-  avatarContainer: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: COLORS.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
   },
   avatarText: {
-    ...TYPOGRAPHY.h1,
-    fontSize: 32,
-    fontWeight: '800',
-    color: COLORS.bg_primary,
+    color: '#111111',
+    fontSize: 20,
+    fontWeight: '700',
   },
-  userName: {
-    ...TYPOGRAPHY.h1,
-    fontSize: 24,
-    fontWeight: '800',
-    marginBottom: 4,
-  },
-  userEmail: {
-    ...TYPOGRAPHY.body,
-    fontSize: 14,
-    color: COLORS.text_body,
-    marginBottom: 16,
-  },
-  planBadge: {
-    flexDirection: 'row',
+  cameraBtn: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-    marginBottom: 8,
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: '#1E1E1E',
   },
-  planBadgePro: {
-    backgroundColor: COLORS.primary,
+  cameraIcon: {
+    fontSize: 10,
   },
-  planBadgeFree: {
-    backgroundColor: COLORS.bg_elevated,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  planBadgeText: {
-    ...TYPOGRAPHY.label,
-    fontSize: 12,
-    fontWeight: '800',
-  },
-  planBadgeTextPro: {
-    color: COLORS.bg_primary,
-  },
-  planBadgeTextFree: {
-    color: COLORS.text_muted,
-  },
-  expiryText: {
-    ...TYPOGRAPHY.body,
-    fontSize: 12,
-    color: COLORS.text_muted,
-  },
-  upgradeCard: {
-    ...COMPONENTS.card,
-    padding: 24,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderColor: COLORS.primary,
-    marginBottom: 32,
-  },
-  upgradeContent: {
+  userInfo: {
     flex: 1,
   },
+  nameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 4,
+  },
+  userName: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    fontWeight: '700',
+  },
+  planBadge: {
+    backgroundColor: '#2A2A2A',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 999,
+  },
+  planBadgeText: {
+    color: '#9CA3AF',
+    fontSize: 10,
+    fontWeight: '700',
+  },
+  userEmail: {
+    color: '#6B7280',
+    fontSize: 14,
+  },
+  upgradeSection: {
+    backgroundColor: '#1E1E1E',
+    borderRadius: 16,
+    padding: 20,
+    borderLeftWidth: 3,
+    borderLeftColor: '#F5A623',
+    marginBottom: 32,
+  },
   upgradeTitle: {
-    ...TYPOGRAPHY.h2,
+    color: '#FFFFFF',
     fontSize: 18,
-    fontWeight: '800',
+    fontWeight: '700',
     marginBottom: 12,
   },
   benefitList: {
-    marginBottom: 20,
+    gap: 8,
+    marginBottom: 16,
   },
   benefitItem: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text_body,
-    fontSize: 13,
-    marginBottom: 4,
-  },
-  upgradeButton: {
-    backgroundColor: COLORS.primary,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    alignSelf: 'flex-start',
-  },
-  upgradeButtonText: {
-    ...TYPOGRAPHY.label,
-    color: COLORS.bg_primary,
-    fontWeight: '800',
-    fontSize: 12,
-  },
-  upgradeIcon: {
-    marginLeft: 16,
-    opacity: 0.8,
-  },
-  manageCard: {
-    ...COMPONENTS.card,
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 20,
-    marginBottom: 32,
+    gap: 8,
   },
-  manageText: {
-    ...TYPOGRAPHY.body,
-    flex: 1,
-    fontSize: 16,
-    fontWeight: '600',
-    marginLeft: 16,
-    color: COLORS.text_header,
+  checkIcon: {
+    color: '#F5A623',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  benefitText: {
+    color: '#9CA3AF',
+    fontSize: 13,
+  },
+  upgradeBtn: {
+    backgroundColor: '#F5A623',
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  upgradeBtnText: {
+    color: '#111111',
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 1,
   },
   menuSection: {
-    ...COMPONENTS.card,
-    padding: 0,
-    overflow: 'hidden',
+    marginBottom: 32,
   },
   menuItem: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 20,
+    paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: '#2A2A2A',
   },
   menuItemText: {
-    ...TYPOGRAPHY.body,
-    flex: 1,
+    color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '500',
-    marginLeft: 16,
-    color: COLORS.text_header,
+  },
+  chevron: {
+    color: '#6B7280',
+    fontSize: 18,
+  },
+  logoutBtn: {
+    borderWidth: 1,
+    borderColor: '#EF4444',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginBottom: 120,
+  },
+  logoutBtnText: {
+    color: '#EF4444',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  navBar: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 80,
+    backgroundColor: 'rgba(17, 17, 17, 0.95)',
+    borderTopWidth: 1,
+    borderTopColor: '#2A2A2A',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingBottom: 20,
+  },
+  navItem: {
+    alignItems: 'center',
+    gap: 4,
+  },
+  navIcon: {
+    fontSize: 20,
+    color: '#6B7280',
+  },
+  navIconActive: {
+    color: '#F5A623',
+  },
+  navText: {
+    fontSize: 10,
+    color: '#6B7280',
+    fontWeight: '500',
+  },
+  navTextActive: {
+    color: '#F5A623',
+    fontWeight: '700',
   },
 });
